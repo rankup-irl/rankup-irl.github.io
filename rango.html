@@ -82,6 +82,19 @@
     </div>
     <button class="btn" id="btnStart" type="button">Accetto la missione</button>
     <p class="small" style="text-align:center">Gratis · nessuna registrazione · le immagini restano sul telefono</p>
+    <div class="win gold">
+      <div class="hdr"><b>!</b> Lista d'attesa</div>
+      <p style="color:var(--fg);font-weight:700">Non puoi fare il test adesso? Entra subito nella lista.</p>
+      <p style="margin-top:8px">L'app è in arrivo: ti avvisiamo appena apre la beta, nient'altro.</p>
+      <form class="row waitlist" data-src="intro" style="margin-top:14px" novalidate>
+        <label class="small" for="email0">La tua email</label>
+        <input id="email0" class="wl-email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com">
+        <input class="wl-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="consent" for="consent0"><input id="consent0" class="wl-consent" type="checkbox"> <span>Ho almeno 18 anni e voglio ricevere email su RANKUP. Ho letto l'<a href="privacy.html#privacy">informativa privacy</a>.</span></label>
+        <button class="btn gold wl-btn" type="submit">Entro nella lista</button>
+        <p class="msg wl-msg" role="status"></p>
+      </form>
+    </div>
     <div class="win">
       <div class="hdr"><b>i</b> Preparazione</div>
       <ul class="rules">
@@ -126,15 +139,16 @@
     </div>
     <div class="win">
       <div class="hdr"><b>!</b> Missione speciale</div>
-      <p style="color:var(--fg);font-weight:700">L'app completa arriva a dicembre: una missione al giorno, ranghi, penalità e boss della domenica.</p>
-      <p style="margin-top:8px">Entra tra i primi 300 cacciatori: ti avvisiamo noi, nient'altro.</p>
-      <div class="row" style="margin-top:14px">
+      <p style="color:var(--fg);font-weight:700">L'app completa è in arrivo: una missione al giorno, ranghi, penalità e boss della domenica.</p>
+      <p style="margin-top:8px">Entra nella lista dei primi cacciatori: ti avvisiamo appena apre la beta, nient'altro.</p>
+      <form class="row waitlist" data-src="test" style="margin-top:14px" novalidate>
         <label class="small" for="email">La tua email</label>
-        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com">
-        <label class="consent" for="consent"><input id="consent" type="checkbox"> <span>Ho almeno 14 anni e voglio ricevere email su RANKUP. Ho letto l'<a href="privacy.html#privacy">informativa privacy</a>.</span></label>
-        <button class="btn gold" id="btnJoin" type="button">Entro nella lista</button>
-        <p class="msg" id="joinMsg" role="status"></p>
-      </div>
+        <input id="email" class="wl-email" type="email" inputmode="email" autocomplete="email" placeholder="nome@email.com">
+        <input class="wl-honey" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+        <label class="consent" for="consent"><input id="consent" class="wl-consent" type="checkbox"> <span>Ho almeno 18 anni e voglio ricevere email su RANKUP. Ho letto l'<a href="privacy.html#privacy">informativa privacy</a>.</span></label>
+        <button class="btn gold wl-btn" type="submit">Entro nella lista</button>
+        <p class="msg wl-msg" role="status"></p>
+      </form>
     </div>
     <button class="btn" id="btnShare" type="button">Sfida un amico</button>
     <button class="btn ghost" id="btnCard" type="button">Salva la scheda del rango</button>
@@ -147,6 +161,8 @@
 
 <script type="module">
   const SECONDS = 30;
+  // DA FARE: sostituire l'email con il codice "alias" che FormSubmit manda nell'email di attivazione,
+  // così l'indirizzo Gmail non resta visibile nel codice della pagina.
   const WAITLIST_ENDPOINT = 'https://formsubmit.co/ajax/rankupdaily.irl@gmail.com';
   const RANKS = [
     { min: 30, l: 'S', t: 'Leggenda del Sistema' },
@@ -259,17 +275,38 @@
   }
 
   // ---------- waitlist ----------
-  $('btnJoin').addEventListener('click', async () => {
-    const email = $('email').value.trim(); const msg = $('joinMsg');
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { msg.className = 'msg err'; msg.textContent = 'Controlla l\'email: sembra incompleta.'; return; }
-    if (!$('consent').checked) { msg.className = 'msg err'; msg.textContent = 'Spunta la casella per confermare età e consenso.'; return; }
-    $('btnJoin').disabled = true; msg.className = 'msg'; msg.textContent = 'Invio al Sistema…';
-    try {
-      const r = rankFor(reps);
-      const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, rango: r.l, squat: reps, sfida: challenge || '', _subject: `RANKUP lista d'attesa: rango ${r.l}`, _template: 'table', _captcha: 'false' }) });
-      if (!res.ok) throw new Error();
-      msg.className = 'msg ok'; msg.textContent = 'Registrato. Sei nella lista dei primi cacciatori.'; $('email').value = '';
-    } catch (_) { msg.className = 'msg err'; msg.textContent = 'Invio non riuscito. Riprova tra poco.'; $('btnJoin').disabled = false; }
+  // Due moduli uguali: uno nella pagina iniziale (senza test) e uno dopo il test.
+  // Anti-spam: campo trappola invisibile (_honey), che i robot compilano e le persone no;
+  // invii fatti meno di 3 secondi dopo l'apertura della pagina vengono scartati;
+  // una sola iscrizione per browser.
+  const pageOpenedAt = Date.now();
+  const JOINED_KEY = 'rankup-lista';
+  const alreadyJoined = () => { try { return !!localStorage.getItem(JOINED_KEY); } catch (_) { return false; } };
+  const markJoined = (email) => { try { localStorage.setItem(JOINED_KEY, JSON.stringify({ email, at: Date.now() })); } catch (_) {} };
+  const okText = 'Registrato. Sei nella lista dei primi cacciatori.';
+
+  document.querySelectorAll('form.waitlist').forEach((form) => {
+    const q = (c) => form.querySelector(c);
+    const emailEl = q('.wl-email'), consentEl = q('.wl-consent'), btn = q('.wl-btn'), msg = q('.wl-msg'), honey = q('.wl-honey');
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const email = emailEl.value.trim();
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) || email.length > 254) { msg.className = 'msg wl-msg err'; msg.textContent = 'Controlla l\'email: sembra incompleta.'; return; }
+      if (!consentEl.checked) { msg.className = 'msg wl-msg err'; msg.textContent = 'Spunta la casella per confermare età e consenso.'; return; }
+      if (alreadyJoined()) { msg.className = 'msg wl-msg ok'; msg.textContent = 'Sei già nella lista: il Sistema ti ha registrato.'; return; }
+      // Robot: fingiamo che sia andato tutto bene, ma non inviamo nulla.
+      if (honey.value || Date.now() - pageOpenedAt < 3000) { msg.className = 'msg wl-msg ok'; msg.textContent = okText; emailEl.value = ''; return; }
+      btn.disabled = true; msg.className = 'msg wl-msg'; msg.textContent = 'Invio al Sistema…';
+      try {
+        const fromTest = form.dataset.src === 'test';
+        const r = rankFor(reps);
+        const payload = { email, origine: fromTest ? 'dopo il test' : 'senza test', rango: fromTest ? r.l : '', squat: fromTest ? reps : '', sfida: challenge || '', _subject: fromTest ? `RANKUP lista d'attesa: rango ${r.l}` : "RANKUP lista d'attesa: senza test", _template: 'table', _captcha: 'false', _honey: '' };
+        const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+        if (!res.ok) throw new Error();
+        markJoined(email);
+        msg.className = 'msg wl-msg ok'; msg.textContent = okText; emailEl.value = '';
+      } catch (_) { msg.className = 'msg wl-msg err'; msg.textContent = 'Invio non riuscito. Riprova tra poco.'; btn.disabled = false; }
+    });
   });
 
   // ---------- share ----------
