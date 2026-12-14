@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
-<title>RANKUP – Il Sistema</title>
-<meta name="theme-color" content="#000000">
+<title>RANKUP, la tua lavagna</title>
+<meta name="theme-color" content="#1B2420">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,7 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
 <style>
 /* RANKUP · stile "Titanio": nero profondo, vetro sfocato, titoli grandi; l'azzurro del Sistema solo come accento */
 :root{--a:#6ff3ff;--b:#2f7bff;--r:#ff6b6b;--g:#ffe27a;--ok:#7dffa8;--bg:#000;--card:rgba(255,255,255,.06);--card2:rgba(255,255,255,.1);--hair:rgba(255,255,255,.08);--t:#f5f5f7;--m:#a1a1a6;--m2:#6e6e73;
@@ -217,126 +218,377 @@ input::placeholder{color:var(--m2)}
 .final h2{font-size:clamp(40px,7vw,64px);letter-spacing:-.05em;margin:10px 0 6px}
 .final .tag{justify-content:center}
 .hfoot{margin-top:28px;text-align:center;font-size:12px;color:var(--m2)}.hfoot a{color:var(--m);text-decoration:none}
+/* ===================== V2: esperienza da gioco ===================== */
+:root{--disp:"Unbounded","Inter",sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
+@media (min-width:700px){
+  body{background:radial-gradient(ellipse at 50% -10%,#0d2036,#000 60%) fixed}
+  .app{max-width:430px;margin:28px auto;min-height:calc(100vh - 56px);border-radius:48px;background:#000;overflow:hidden;
+    box-shadow:0 0 0 10px #16171b,0 0 0 11px rgba(255,255,255,.1),0 50px 140px rgba(0,0,0,.85),0 0 120px rgba(111,243,255,.08)}
+}
+/* risveglio */
+#onb{min-height:calc(100vh - 90px);display:flex;flex-direction:column}
+.aw-dots{display:flex;gap:6px;margin:6px 0 0}.aw-dots i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.1);transition:background .3s}.aw-dots i.on{background:var(--a);box-shadow:0 0 10px var(--a)}
+.aw{display:none;flex:1;flex-direction:column;justify-content:center;gap:18px;padding:20px 0 30px}
+.aw.on{display:flex;animation:stepIn .55s var(--ease) both}
+@keyframes stepIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+.term{font-family:var(--mono);font-size:14px;line-height:1.9;color:#9fe9f2;min-height:150px;white-space:pre-wrap}
+.caret{display:inline-block;width:9px;height:17px;background:var(--a);vertical-align:-3px;animation:blinkc 1s steps(2) infinite}
+@keyframes blinkc{50%{opacity:0}}
+.big-t{font-family:var(--disp);font-weight:800;font-size:44px;line-height:1;letter-spacing:-.04em;text-wrap:balance}
+.big-t .hl{color:var(--a)}
+.glitch{animation:glitch2 2.6s infinite}
+@keyframes glitch2{0%,88%,100%{text-shadow:none;transform:none}90%{text-shadow:3px 0 #ff2bd6,-3px 0 var(--a);transform:translateX(2px)}93%{text-shadow:-3px 0 #ff2bd6,3px 0 var(--a);transform:translateX(-2px)}96%{text-shadow:none}}
+.sub{color:var(--m);font-size:16px;line-height:1.5}
+.btn.cta{display:block;width:100%;padding:18px;border-radius:999px;font:800 17px var(--disp);letter-spacing:.04em;color:#001a1f;background:linear-gradient(90deg,var(--a),#a9f8ff);border:0}
+.btn.cta:disabled{opacity:.35}
+.pulse{animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(111,243,255,.55)}70%{box-shadow:0 0 0 18px rgba(111,243,255,0)}100%{box-shadow:0 0 0 0 rgba(111,243,255,0)}}
+.kick{font-family:var(--mono);font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--a)}
+.idin{font-family:var(--disp);font-weight:800;font-size:30px;text-transform:uppercase;letter-spacing:.04em;text-align:center;background:transparent!important;border:0!important;border-bottom:2px solid rgba(111,243,255,.45)!important;border-radius:0!important;padding:10px 0!important}
+.emb{--rc:#6ff3ff;position:relative;width:118px;height:134px;margin:0 auto;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(160deg,var(--rc),rgba(0,0,0,.2));display:grid;place-items:center;filter:drop-shadow(0 0 22px var(--rc));transition:background .4s}
+.emb i{position:absolute;inset:4px;clip-path:inherit;background:radial-gradient(circle at 50% 30%,#13233a,#060a12)}
+.emb b{position:relative;font-family:var(--disp);font-weight:800;font-size:54px;color:var(--rc);transition:color .3s}
+.emb.sm{width:54px;height:62px;filter:drop-shadow(0 0 10px var(--rc))}.emb.sm b{font-size:24px}.emb.sm i{inset:2px}
+.pcards{display:grid;gap:12px}
+.pcard{display:grid;grid-template-columns:52px 1fr;gap:14px;align-items:center;padding:18px;border-radius:22px;border:1px solid var(--hair);background:var(--card);cursor:pointer;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s}
+.pcard:active{transform:scale(.98)}
+.pcard.on{border-color:var(--a);box-shadow:0 0 0 1px var(--a),0 0 34px rgba(111,243,255,.25);transform:scale(1.02)}
+.pcard .ic{font-size:34px;text-align:center}.pcard b{font-family:var(--disp);font-size:17px;letter-spacing:.02em}.pcard small{display:block;color:var(--m);font-size:13px;margin:2px 0 8px}
+.sbar{display:grid;grid-template-columns:78px 1fr;gap:8px;align-items:center;font:600 10px var(--mono);letter-spacing:.08em;color:var(--m);margin-top:4px}
+.sbar i{height:5px;border-radius:5px;background:rgba(255,255,255,.08);overflow:hidden}.sbar i b{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--a));transition:width .9s var(--ease)}
+.pcard.on .sbar i b{width:var(--w)}
+.bignum{font-family:var(--disp);font-weight:800;font-size:92px;line-height:1;text-align:center;font-variant-numeric:tabular-nums}
+.stepper{display:flex;align-items:center;justify-content:center;gap:22px}
+.stepper button{width:58px;height:58px;border-radius:50%;font-size:28px;font-weight:700;background:var(--card2);color:var(--t);border:0}
+.rng{width:100%;accent-color:var(--a);height:34px;background:transparent!important;border:0!important;padding:0!important}
+.rprev{display:flex;align-items:center;gap:16px;padding:14px 16px;border-radius:20px;background:var(--card);border:1px solid var(--hair);transition:border-color .3s,box-shadow .3s}
+.rprev .L{font-family:var(--disp);font-weight:800;font-size:46px;width:64px;text-align:center;transition:color .3s}
+.rprev b{display:block;font-size:16px}.rprev small{color:var(--m);font-size:13px}
+.reveal-L{font-family:var(--disp);font-weight:800;font-size:170px;line-height:1;text-align:center;transition:color .15s}
+#pfx{position:fixed;inset:0;pointer-events:none;z-index:80}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{flex:1;min-width:90px;padding:16px 10px;border-radius:16px;border:1px solid var(--hair);background:var(--card);color:var(--t);font:700 15px var(--f, Inter, sans-serif);cursor:pointer;transition:all .2s var(--ease)}
+.chips button.on{border-color:var(--a);background:rgba(111,243,255,.12);box-shadow:0 0 20px rgba(111,243,255,.2);color:#fff}
+.chk{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--t);margin:0;padding:6px 0;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--a);flex:none;padding:0}
+.plansum{margin-top:6px;padding:14px 16px;border-radius:18px;background:var(--card);border:1px solid var(--hair);text-align:left;font-size:14px;line-height:1.6;color:var(--t)}
+.plansum b{color:var(--a)}
+.plancard{padding:18px;border-radius:24px;border:1px solid rgba(255,226,122,.3);background:linear-gradient(160deg,rgba(255,226,122,.10),rgba(255,255,255,.03));margin:10px 0 0}
+.plancard .kick{color:var(--g)}.ptitle{font-family:var(--disp);font-weight:800;font-size:19px;letter-spacing:-.02em;margin-top:6px}
+.pday{font:800 22px var(--disp);color:var(--g)}
+#pbar{background:linear-gradient(90deg,#ffb347,var(--g))!important;box-shadow:0 0 14px rgba(255,226,122,.5)!important}
+/* home da gioco */
+.hud-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 14px}
+.me{display:flex;align-items:center;gap:12px}.me .pname{font-family:var(--disp);font-size:16px}.me .plv{margin:2px 0 0}
+.flame{font-weight:800}.flame.hot{animation:flick 1.4s infinite}
+@keyframes flick{50%{box-shadow:0 0 18px rgba(255,150,70,.45)}}
+.xpcard{padding:18px;border-radius:24px;background:linear-gradient(160deg,rgba(111,243,255,.10),rgba(255,255,255,.03));border:1px solid var(--hair);margin:10px 0 14px}
+.xprow{display:flex;justify-content:space-between;font:600 12px var(--mono);letter-spacing:.06em;color:var(--m);margin-bottom:8px}
+.bar.big{height:12px;border-radius:12px}.bar.big>div{border-radius:12px;box-shadow:0 0 14px rgba(111,243,255,.6)}
+.quest{position:relative;padding:20px;border-radius:26px;border:1px solid rgba(111,243,255,.35);background:radial-gradient(ellipse at 50% 0%,rgba(111,243,255,.14),rgba(255,255,255,.03) 60%);margin:14px 0;box-shadow:0 0 40px rgba(111,243,255,.08) inset}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.qtitle{font-family:var(--disp);font-weight:800;font-size:24px;letter-spacing:-.02em;margin-top:6px}
+.countdown{margin:14px 0 4px;display:flex;align-items:baseline;gap:10px}.countdown small{color:var(--m);font-size:13px}.countdown b{font:800 26px var(--disp);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.tile{position:relative;padding:14px;border-radius:18px;background:rgba(0,0,0,.35);border:1px solid var(--hair);cursor:pointer;transition:transform .15s var(--ease),border-color .2s;overflow:hidden}
+.tile:active{transform:scale(.97)}.tile .ic{font-size:26px}.tile .nm{font-weight:700;font-size:15px;margin:8px 0 2px}.tile .tg{color:var(--m);font:600 12px var(--mono)}
+.tile .pg{position:absolute;left:0;bottom:0;height:3px;background:var(--a);box-shadow:0 0 10px var(--a)}
+.tile.done{border-color:rgba(111,243,255,.5)}.tile.done:after{content:"✓";position:absolute;top:10px;right:12px;width:24px;height:24px;border-radius:50%;background:var(--a);color:#001a1f;font-weight:900;font-size:13px;display:grid;place-items:center}
+.reward{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:14px;background:rgba(255,226,122,.08);border:1px solid rgba(255,226,122,.25);color:var(--g);font-weight:700;font-size:14px;margin-bottom:12px}
+#radar{display:block;width:100%;max-width:300px;aspect-ratio:1;margin:6px auto 0}
+.soon{display:flex;gap:12px;align-items:center;padding:16px;border-radius:20px;border:1px dashed rgba(255,255,255,.15);color:var(--m);font-size:14px;margin:14px 0}.soon b{color:var(--t);display:block}
 @media (prefers-reduced-motion:reduce){*,*:before{animation:none!important;transition:none!important}}
+
+/* =====================================================================
+   IDENTITÀ "GESSO" (dicembre 2026)
+   RANKUP come la lavagna di una palestra di quartiere: i progressi si segnano col gesso.
+   Lavagna verde ardesia, gesso bianco, giallo per i progressi, rosso per i giorni saltati,
+   azzurro per le ripetizioni verificate dalla fotocamera. Un solo font: Archivo (stretto per i numeri).
+   ===================================================================== */
+:root{
+  --bg:#1B2420; --t:#ECE8DC; --m:#9AA59C; --m2:#6F7B73;
+  --a:#86C8D8; --b:#86C8D8; --g:#F3D35B; --r:#EF7A68; --ok:#A8D98A;
+  --card:rgba(236,232,220,.045); --card2:rgba(236,232,220,.10); --hair:rgba(236,232,220,.14);
+  --disp:"Archivo",system-ui,sans-serif; --mono:"Archivo",system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{background:var(--bg)}
+body{font-family:"Archivo",system-ui,sans-serif;font-stretch:100%;letter-spacing:0;color:var(--t);
+  /* polvere di gesso: rumore leggerissimo, non un bagliore */
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .91 0 0 0 0 .86 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+body:before{display:none}
+@media (min-width:700px){
+  body{background-color:#141a17}
+  .app{background:var(--bg);border-radius:28px;box-shadow:0 0 0 1px rgba(236,232,220,.08),0 40px 120px rgba(0,0,0,.55)}
+}
+/* niente vetro, niente bagliori, niente entrate a scatti su ogni blocco */
+.win,.quest,.xpcard,.plancard,.pcard,.rprev,.plansum,.cbox,#cmsg,.cbtns .btn,.hud div,.overlay .win{-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}
+.win,.aw.on,.hello,.quest{animation:none}
+.pulse,.glitch,.warn,.flame.hot{animation:none}
+/* etichette: frasi normali, non maiuscolo spaziato */
+.tag,.kick,.xprow,.stat small,.cbox .l,.hud small,.gdemo-cap,.ring small,.sbar,.warn,.stage .cap{font-family:"Archivo",sans-serif;text-transform:none;letter-spacing:0;font-weight:600}
+.tag,.kick{font-size:14px;color:var(--m)}
+.title,.gname,.gtarget,.goal b,.gtop,.gtop button{text-transform:none}
+.title::first-letter,.gname::first-letter{text-transform:none}
+
+/* tipografia: Archivo stretto e nerissimo per titoli e numeri */
+.big-t,.qtitle,.ptitle,.title,.gname,.reveal-L,.bignum,.huge,.ccount,.cgrade,.ring b,.gman .num,.pday,.countdown b,.rprev .L,.rank,.me .pname,.stat b{
+  font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;letter-spacing:-.01em}
+.big-t{font-size:52px;line-height:.92}
+.big-t .hl{color:var(--g)}
+.qtitle{font-size:30px;line-height:1}
+.title{font-size:34px}
+.sub,.lead{color:var(--m)}
+.huge{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--g);font-size:72px}
+.gold .huge{background:none;color:var(--g)}
+.reveal-L{font-size:200px}
+
+/* pulsanti: gesso pieno, angoli poco arrotondati */
+.btn{border-radius:10px;font-family:"Archivo",sans-serif}
+.btn.cta,.btn.big.accent,#qgo,.btn.primary,.btn.big{background:var(--t);color:#1B2420;font:800 18px "Archivo",sans-serif;font-stretch:87%;letter-spacing:0;border-radius:10px}
+.btn.cta:active,.btn.big:active{transform:translateY(1px)}
+.red .btn,#pgo{background:var(--r)!important;color:#2a120d!important}
+.btn.eye{background:var(--a);color:#10252b}
+.gsec{color:var(--t);text-decoration:underline;text-underline-offset:4px}
+
+/* blocchi: niente schede di vetro, solo linee di gesso tra le sezioni */
+.win{background:none;border:0;border-top:2px solid var(--hair);border-radius:0;padding:20px 0 4px;margin:18px 0}
+.win.red{background:rgba(239,122,104,.07);border:2px solid rgba(239,122,104,.55);border-radius:6px;padding:18px}
+.overlay{background:rgba(20,26,23,.82)}
+.overlay .win{background:var(--bg);border:2px solid var(--t);border-radius:6px;padding:26px 22px 20px}
+.overlay .win.gold{border-color:var(--g)}
+.quest{background:none;border:0;border-top:2px solid var(--t);border-radius:0;padding:18px 0 6px}
+.xpcard{background:none;border:0;padding:0;margin:8px 0 6px}
+.plancard{background:none;border:0;border-top:2px solid var(--hair);border-radius:0;padding:16px 0 4px}
+.plancard .kick{color:var(--m)}
+.pday{color:var(--t)}
+#pbar{background:var(--g)!important;box-shadow:none!important}
+
+/* barre: una riga di gesso giallo */
+.bar,.bar.big{height:8px;border-radius:2px;background:rgba(236,232,220,.10)}
+.bar>div,.bar.big>div{background:var(--g);border-radius:2px;box-shadow:none}
+.xprow{font-size:13px;color:var(--m)}
+.xprow b{color:var(--t)}
+.ranks{display:none}
+.goalchip{background:none;padding:0;margin-top:10px;font-size:13px;color:var(--m)}
+
+/* intestazione: nome + rango cerchiato col gesso come un voto */
+.brand{height:auto;margin-bottom:4px}
+.logo{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:22px;letter-spacing:.01em;color:var(--t)}
+.logo span{color:var(--t)}
+.chip{background:none;border:0;padding:0;font-size:14px;color:var(--m);font-weight:600}
+.chip b{color:var(--t);font-stretch:62%;font-weight:900;font-size:20px}
+.emb{clip-path:none;filter:none;background:none;width:auto;height:auto}
+.emb i{display:none}
+.voto{position:relative;display:grid;place-items:center;width:64px;height:58px;flex:none}
+.voto svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.voto b{position:relative;font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:38px;line-height:1;color:var(--g)}
+.voto.big{width:150px;height:136px;margin:0 auto}.voto.big b{font-size:92px}
+.me .pname{font-size:24px;line-height:1}
+.hud-top{margin:10px 0 6px}
+
+/* LA LAVAGNA DEI 30 GIORNI: l'elemento che distingue RANKUP */
+.lavagna{margin:14px 0 4px;padding:16px 0 10px;border-top:2px solid var(--hair)}
+.lavagna h2{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:30px;line-height:1;letter-spacing:-.01em}
+.lavagna p{color:var(--m);font-size:14px;line-height:1.45;margin-top:6px;max-width:36ch}
+.tally{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 18px;margin-top:16px}
+.tally svg{width:100%;height:auto;display:block;overflow:visible}
+.tally .g{stroke-linecap:round;fill:none}
+.tally .ok{stroke:var(--t);stroke-width:3.2}
+.tally .fx{stroke:var(--a);stroke-width:3.2}
+.tally .x{stroke:var(--r);stroke-width:3.2}
+.tally .rs{stroke:var(--m2);stroke-width:2.4}
+.tally .td{stroke:var(--g);stroke-width:2;stroke-dasharray:3 5}
+.tally .fu{stroke:rgba(236,232,220,.13);stroke-width:2;stroke-dasharray:2 6}
+.tally .new{stroke-dasharray:120;stroke-dashoffset:120;animation:gesso .7s .25s ease-out forwards}
+@keyframes gesso{to{stroke-dashoffset:0}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px;font-size:12px;color:var(--m)}
+.legend i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+
+/* tessere degli esercizi: contorno di gesso irregolare, numeri grandi */
+.tiles{gap:12px}
+.tile{background:none;border:2px solid var(--hair);border-radius:14px 6px 12px 5px/6px 12px 5px 14px;padding:14px 14px 12px}
+.tile .ic{display:none}
+.tile .nm{font-size:16px;margin:0 0 4px}
+.tile .tg{font-family:"Archivo",sans-serif;font-stretch:62%;font-weight:900;font-size:30px;color:var(--t);line-height:1}
+.tile .tg small{font-size:14px;color:var(--m);font-weight:600;font-stretch:100%}
+.tile .pg{height:3px;background:var(--g);box-shadow:none}
+.tile.done{border-color:var(--t)}
+.tile.done .tg{color:var(--m)}
+.tile.done:after{content:"";top:12px;right:12px;width:22px;height:12px;border-radius:0;background:none;border-left:3px solid var(--g);border-bottom:3px solid var(--g);transform:rotate(-45deg)}
+.reward{background:none;border:0;border-left:3px solid var(--g);border-radius:0;padding:4px 12px;color:var(--t);font-weight:600}
+.reward span:first-child{color:var(--m)}
+.warn{color:var(--m);font-size:13px}
+.countdown small{color:var(--m)}
+.qring{display:none}
+
+/* statistiche e onboarding */
+.stats{gap:0 18px}
+.stat{background:none;border-radius:0;border-bottom:1px solid var(--hair);padding:10px 0}
+.stat em{color:var(--g)}
+.soon{border:2px dashed var(--hair);border-radius:6px}
+.aw-dots i{background:rgba(236,232,220,.12);border-radius:1px}.aw-dots i.on{background:var(--t);box-shadow:none}
+.term{display:none}
+.idin{font-family:"Archivo",sans-serif!important;font-stretch:62%;font-weight:900;font-size:40px;text-transform:none;letter-spacing:0;text-align:left;border-bottom:2px solid var(--t)!important}
+.pcards{gap:0}
+.pcard{grid-template-columns:1fr;border:0;border-bottom:2px solid var(--hair);border-radius:0;background:none;padding:18px 2px}
+.pcard .ic{display:none}
+.pcard b{font-family:"Archivo",sans-serif;font-stretch:87%;font-weight:800;font-size:20px;letter-spacing:0}
+.pcard.on{border-color:var(--g);box-shadow:none;transform:none}
+.pcard.on b{color:var(--g)}
+.chips button{border-radius:8px;border:2px solid var(--hair);background:none;font-family:"Archivo",sans-serif}
+.chips button.on{border-color:var(--t);background:var(--t);color:#1B2420;box-shadow:none}
+.rprev,.plansum{background:none;border:2px solid var(--hair);border-radius:8px}
+.plansum b{color:var(--t)}
+input{border-radius:8px;background:rgba(236,232,220,.07)}
+input:focus{border-color:var(--t)}
+.rng,.chk input{accent-color:var(--g)}
+.stepper button{border-radius:10px}
+.btn:focus-visible,.goal:focus-visible,input:focus-visible,.pcard:focus-visible,.tile:focus-visible{outline:2px solid var(--g);outline-offset:3px}
+
+/* timer, fotocamera e guida con gli stessi colori */
+#tmr,#guide{background:var(--bg)}
+.ring{background:conic-gradient(var(--g) var(--p,0%),rgba(236,232,220,.10) 0)}
+.ring>div{background:var(--bg)}
+.cbox,#cmsg,.cbtns .btn{background:rgba(27,36,32,.82);border-color:var(--hair)}
+.dbar i{background:var(--a)}
+.gdots i{border-radius:1px}.gdots i.on{background:var(--t)}.gdots i.ok{background:var(--g)}
+.gcues{background:none;border-top:2px solid var(--hair);border-radius:0;padding:0}
+.gcues li b{color:var(--g)}
+.gmode span{border-radius:6px;background:rgba(134,200,216,.12)}
+.gman .tap{background:var(--t);color:#1B2420;border-radius:14px}
+.gdemo{border-radius:10px}
+@media (prefers-reduced-motion:reduce){.tally .new{animation:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
-<!-- HOME di presentazione (solo per chi non ha ancora un giocatore) -->
-<section id="home" class="hide">
-  <nav class="hnav"><div class="logo">RANK<span>UP</span></div><button class="btn" id="hTop">Inizia</button></nav>
-  <div class="hero">
-    <div>
-      <div class="tag">Notifica del Sistema</div>
-      <h1>Il Sistema ti ha scelto.</h1>
-      <p class="sub">Allenati a casa come in un anime. Ogni giorno una missione, la fotocamera conta ogni ripetizione e tu sali di rango, da E a S.</p>
-      <div class="hcta"><button class="btn primary" id="hStart">Inizia ora, è gratis</button><a class="btn" href="rango.html">Scopri il tuo rango in 30 s</a></div>
-      <p class="fine">Niente attrezzi · niente abbonamento · pochi minuti al giorno</p>
-    </div>
-    <div class="stage">
-      <canvas id="hzero" aria-label="ZERO esegue uno squat corretto mentre il Sistema conta le ripetizioni"></canvas>
-      <div class="hud"><div><small>SQUAT</small><b id="hreps">0</b></div><div><small>VOTO</small><b id="hgrade" style="color:var(--g)">–</b></div></div>
-      <div class="cap">ZERO · COME LO VEDE IL SISTEMA</div>
-    </div>
-  </div>
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Ricevi la missione</h3><p>Ogni giorno 4 esercizi a corpo libero, calibrati sul tuo rango. In camera, in salotto o al parco.</p></div>
-    <div class="step"><div class="n">2</div><h3>Il Sistema ti guarda</h3><p>La fotocamera conta squat e jumping jack e dà un voto alla tecnica. Le immagini restano sul tuo telefono.</p></div>
-    <div class="step"><div class="n">3</div><h3>Sali di rango</h3><p>Guadagni EXP, livelli e statistiche. Se salti un giorno, il Sistema ti assegna la penalità.</p></div>
-  </div>
-  <div class="hsec">
-    <h2>Dove arriverai?</h2><p>Tutti partono dal rango E. Pochi arrivano alla S.</p>
-    <div class="hranks"><span style="color:#9aa3b2">E</span><span style="color:#6edc8c">D</span><span style="color:#5aaaff">C</span><span style="color:#b478ff">B</span><span style="color:#ff9646">A</span><span style="color:#ffd75a">S</span></div>
-  </div>
-  <div class="hsec">
-    <h2>La palestra è facoltativa.<br>Il Sistema no.</h2>
-    <div class="why"><span>🏠 Ovunque tu sia</span><span>⏱ Pochi minuti</span><span>💸 Gratis</span><span>👁 Non puoi barare</span></div>
-  </div>
-  <div class="final">
-    <div class="tag">Notifica del Sistema</div>
-    <h2>Accetti?</h2>
-    <p class="lead" style="text-align:center">La tua prima missione è pronta.</p>
-    <button class="btn big accent" id="hStart2" style="max-width:360px;margin:18px auto 0">Accetto il Sistema</button>
-  </div>
-  <div class="hfoot"><a href="https://www.tiktok.com/@rankup.irl" target="_blank" rel="noopener">@rankup.irl</a> · <a href="privacy.html">Privacy e salute</a></div>
-</section>
-
+<canvas id="pfx"></canvas>
 <div class="app">
-  <div class="brand"><div class="logo">RANK<span>UP</span></div><div class="chip" id="streak">🔥 0</div></div>
+  <div class="brand"><div class="logo">RANK<span>UP</span></div><div class="chip flame" id="streak"></div></div>
 
-  <!-- ONBOARDING -->
+  <!-- RISVEGLIO (onboarding da gioco) -->
   <section id="onb">
-    <div class="win" id="onb1">
-      <div class="tag"><i>!</i>Passo 1 di 3</div>
-      <div class="title" style="font-size:40px;margin-top:14px">Come ti chiami?</div><hr>
-      <p class="lead">È il nome con cui il Sistema ti chiamerà.</p>
-      <label for="iname">Nome del giocatore</label>
-      <input id="iname" maxlength="16" placeholder="Il tuo nome" autocomplete="off">
-      <button class="btn big" id="n1">Continua</button>
-      <p class="fine">Pochi minuti al giorno · gratis · <a href="privacy.html" style="color:var(--m)">Privacy e salute</a></p>
+    <div class="aw-dots" id="awdots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="aw" data-s="0">
+      <div class="kick">Allenamento a casa, a corpo libero</div>
+      <div class="term" id="term"></div>
+      <div id="chosen">
+        <div class="big-t">Ogni giorno,<br>un segno.</div>
+        <p class="sub" style="margin-top:14px">Il Sistema ti dà una missione da pochi minuti, a casa, senza attrezzi. La fai e sulla tua lavagna compare un segno di gesso. Salti un giorno? Compare una X, e la cancelli solo con il recupero.</p>
+        <button class="btn cta" id="aw0" style="margin-top:22px">Accetto</button>
+        <p class="fine">Gratis, pochi minuti al giorno. <a href="privacy.html" style="color:var(--m)">Privacy e salute</a></p>
+      </div>
     </div>
-    <div class="win hide" id="onb2">
-      <div class="tag"><i>!</i>Passo 2 di 3</div>
-      <div class="title">Scegli il tuo percorso</div><hr>
-      <div class="goals" id="goals"></div>
-      <button class="btn big" id="n2">Continua</button>
+    <div class="aw" data-s="1">
+      <div class="kick">Passo 1 di 5</div>
+      <div class="big-t">Come ti<br>chiami?</div>
+      <b id="embL" hidden>?</b>
+      <input id="iname" class="idin" maxlength="14" placeholder="Il tuo nome" autocomplete="off" aria-label="Nome del giocatore">
+      <button class="btn cta" id="n1" disabled>Conferma</button>
     </div>
-    <div class="win hide" id="onb3">
-      <div class="tag"><i>!</i>Passo 3 di 3</div>
-      <div class="title">Test iniziale</div><hr>
-      <p class="lead">Quanti squat riesci a fare in 30 secondi? Il Sistema calibra le missioni su questo numero.</p>
-      <p class="lead" style="font-size:14px">Non lo sai? <a href="rango.html" style="color:var(--a);font-weight:600;text-decoration:none">Fai il test con la fotocamera</a> e torna qui: il numero si compila da solo.</p>
-      <label for="ipush">Squat in 30 secondi</label>
-      <input id="ipush" type="number" inputmode="numeric" min="0" max="120" placeholder="0">
-      <p class="lead" style="font-size:13px;margin:16px 0 0">Gli esercizi sono generici e non sostituiscono un medico. Se hai problemi di salute o non ti alleni da tempo, parlane prima con lui. Se senti dolore, fermati. <a href="privacy.html#salute" style="color:var(--a);text-decoration:none">Avvertenze</a></p>
-      <button class="btn big accent" id="start">Accetto il Sistema</button>
+    <div class="aw" data-s="2">
+      <div class="kick">Passo 2 di 5: i prossimi 30 giorni</div>
+      <div class="big-t">Cosa vuoi<br>riuscire a fare?</div>
+      <div class="pcards" id="goals"></div>
+    </div>
+    <div class="aw" data-s="3">
+      <div class="kick">Passo 3 di 5</div>
+      <div class="big-t">Qualche dato<br>su di te.</div>
+      <p class="sub" style="font-size:14px">Serve solo a scegliere esercizi adatti a te. I dati restano sul tuo telefono.</p>
+      <div class="rprev" style="flex-direction:column;align-items:stretch;gap:6px"><div class="xprow" style="margin:0"><span>Altezza</span><b id="hv" style="color:var(--t)">172 cm</b></div><input type="range" class="rng" id="ih" min="140" max="210" value="172" aria-label="Altezza in centimetri"></div>
+      <div class="rprev" style="flex-direction:column;align-items:stretch;gap:6px"><div class="xprow" style="margin:0"><span>Peso</span><b id="wv" style="color:var(--t)">70 kg</b></div><input type="range" class="rng" id="iw" min="40" max="160" value="70" aria-label="Peso in chilogrammi"></div>
+      <label class="chk"><input type="checkbox" id="nobody"> Preferisco non indicarli</label>
+      <label class="chk"><input type="checkbox" id="adult"> Confermo di avere almeno 18 anni</label>
+      <button class="btn cta" id="n3" disabled>Continua</button>
+    </div>
+    <div class="aw" data-s="4">
+      <div class="kick">Passo 4 di 5</div>
+      <div class="big-t">Quanto tempo<br>hai al giorno?</div>
+      <div class="chips" id="mins"><button type="button" data-m="5">5 min</button><button type="button" data-m="10" class="on">10 min</button><button type="button" data-m="15">15 min</button></div>
+      <div class="kick" style="margin-top:6px">Hai fastidi a…</div>
+      <div class="chips" id="limits"><button type="button" data-l="knees">Ginocchia</button><button type="button" data-l="back">Schiena</button><button type="button" data-l="none" class="on">Nessuno</button></div>
+      <p class="fine" style="text-align:left">Se hai dolori, problemi di salute o non ti alleni da tempo, parla prima con un medico.</p>
+      <button class="btn cta" id="n4">Continua</button>
+    </div>
+    <div class="aw" data-s="5">
+      <div class="kick">Passo 5 di 5</div>
+      <div class="big-t">Quanti squat fai<br>in 30 secondi?</div>
+      <div class="stepper"><button type="button" id="sqm" aria-label="Meno">−</button><div class="bignum" id="sqn">10</div><button type="button" id="sqp" aria-label="Più">+</button></div>
+      <input type="range" class="rng" id="ipush" min="0" max="40" value="10" aria-label="Squat in 30 secondi">
+      <div class="rprev" id="rprev"><div class="L" id="rpL">D</div><div><b id="rpT">Il pigro risvegliato</b><small id="rpS">Rango di partenza</small></div></div>
+      <p class="fine" style="text-align:left">Non lo sai? <a href="rango.html" style="color:var(--a)">Fai il test con la fotocamera</a>. Esercizi generici, non sostituiscono un medico: se senti dolore, fermati.</p>
+      <button class="btn cta" id="start">Dammi il rango</button>
+    </div>
+    <div class="aw" data-s="6" style="text-align:center">
+      <div class="kick">Il tuo voto di partenza</div>
+      <div class="reveal-L" id="rvL">E</div>
+      <div class="big-t" style="font-size:36px" id="rvT">Rango E</div>
+      <p class="sub" id="rvS"></p>
+      <div class="plansum" id="rvPlan" style="opacity:0;transition:opacity .5s"></div>
+      <button class="btn cta" id="rvGo" style="opacity:0;transition:opacity .5s">Inizia la prima missione</button>
     </div>
   </section>
 
   <!-- MAIN -->
   <section id="main" class="hide">
     <div class="win hide" id="installwin">
-      <div class="install"><div style="font-size:30px">📲</div><div>Installa RANKUP come un'app: tocca <b>Condividi</b> in Safari e poi <b>Aggiungi alla schermata Home</b>.</div></div>
+      <div class="install"><div>Installa RANKUP come un'app: tocca <b>Condividi</b> in Safari e poi <b>Aggiungi alla schermata Home</b>.</div></div>
     </div>
 
-    <div class="hello"><small id="hdate"></small><h1 id="hname">Ciao</h1></div>
-
-    <div class="win red hide" id="penwin">
-      <div class="tag"><i>!</i>Avviso del Sistema</div>
-      <div class="title">Missione di penalità</div><hr>
-      <p class="lead" style="margin-bottom:6px">Hai saltato la missione di ieri. La serie è stata azzerata.</p>
-      <div id="penrows"></div>
-      <button class="btn big qgo" id="pgo" style="background:linear-gradient(90deg,var(--r),#ffb0b0)">Sconta la penalità</button>
-      <div class="warn">NON PUOI RIFIUTARE</div>
+    <div class="hud-top">
+      <div class="me"><div class="voto" id="memb"><svg viewBox="0 0 64 58" aria-hidden="true"><path id="vring" fill="none" stroke="var(--g)" stroke-width="2.6" stroke-linecap="round"/></svg><b id="rank">E</b></div><div><div class="pname" id="pname">Giocatore</div><div class="plv" id="plv">Livello 1</div></div></div>
     </div>
-
-    <div class="win" id="qwin">
-      <div class="qhead">
-        <div class="rr qring" id="qring"><b id="qcount">0/4</b></div>
-        <div><div class="tag"><i>!</i>Notifica del Sistema</div><div class="title">Missione di oggi</div></div>
-      </div><hr>
-      <div id="qrows" style="margin-top:6px"></div>
-      <div class="timer"><span>Scade tra</span><b id="clock">--:--:--</b></div>
-      <button class="btn big qgo" id="qgo">Inizia la missione</button>
-      <div class="warn" id="qwarn">SE FALLISCI: PENALITÀ</div>
-    </div>
-
-    <div class="win">
-      <div class="tag"><i>!</i>Il tuo stato</div>
-      <div class="player">
-        <div class="rr rankring" id="rankring"><div class="rank" id="rank">E</div></div>
-        <div><div class="pname" id="pname">Giocatore</div><div class="plv" id="plv">Livello 1</div>
-          <div class="bar"><div id="xpbar"></div></div><div class="exp" id="xptxt">0 / 200 EXP</div></div>
-      </div>
+    <div class="hello" style="display:none"><small id="hdate"></small><h1 id="hname">Ciao</h1></div>
+    <div class="xpcard">
+      <div class="xprow"><span id="xptxt">0 / 200 EXP</span><span id="nextrk"></span></div>
+      <div class="bar big"><div id="xpbar"></div></div>
       <div class="ranks" id="ranks"></div>
       <div style="text-align:center"><span class="goalchip" id="goalchip"></span></div>
+      <div class="rr rankring hide" id="rankring"></div>
+    </div>
+
+    <div class="lavagna" id="lavagna">
+      <h2 id="lvtitle">La tua lavagna</h2>
+      <p id="lvsub"></p>
+      <div class="tally" id="tally" role="img" aria-label="Lavagna dei 30 giorni"></div>
+      <div class="legend"><span><i style="background:var(--t)"></i>missione fatta</span><span><i style="background:var(--a)"></i>recuperata</span><span><i style="background:var(--r)"></i>saltata</span><span><i style="background:var(--m2)"></i>riposo</span></div>
+    </div>
+
+    <div class="win red hide" id="penwin">
+      <div class="title">Ieri c'è una X.</div><hr>
+      <p class="lead" style="margin-bottom:6px">Hai saltato la missione e la serie riparte da zero. Fai il recupero e la X sulla lavagna diventa un segno azzurro.</p>
+      <div id="penrows"></div>
+      <button class="btn big qgo" id="pgo">Faccio il recupero</button>
+      <button class="gsec" id="psick" type="button">Ieri ero malato o infortunato</button>
+    </div>
+
+    <div class="plancard hide" id="plancard">
+      <div class="qtop"><div><div class="kick">Il tuo piano di 30 giorni</div><div class="ptitle" id="pgoal">Obiettivo</div></div><div class="pday" id="pday">1/30</div></div>
+      <div class="bar big" style="margin:12px 0 8px"><div id="pbar"></div></div>
+      <div class="xprow" style="margin:0"><span id="pinfo"></span><span id="ptoday"></span></div>
+    </div>
+
+    <div class="quest" id="qwin">
+      <div class="qtop">
+        <div><div class="qtitle">Missione di oggi</div></div>
+        <div class="rr qring" id="qring"><b id="qcount">0/4</b></div>
+      </div>
+      <div class="countdown"><small>Scade tra</small><b id="clock">--:--:--</b></div>
+      <div id="qrows" class="tiles"></div>
+      <div class="reward"><span>Ricompensa</span><span>+250 EXP e un segno sulla lavagna</span></div>
+      <button class="btn cta qgo" id="qgo">Inizia la missione</button>
+      <div class="warn" id="qwarn"></div>
     </div>
 
     <div class="win">
-      <div class="tag"><i>!</i>Statistiche</div>
+      <div class="tag">Statistiche</div>
+      <canvas id="radar" aria-label="Grafico delle statistiche"></canvas>
       <div class="stats" id="stats"></div>
     </div>
 
-    <button class="btn big hide" id="chatOpen" type="button">💬 Parla con il Sistema</button>
+    <div class="soon"><div><b>Boss della domenica</b>Una sfida speciale ogni settimana. In arrivo.</div></div>
+
+    <button class="btn big hide" id="chatOpen" type="button">Parla con il Sistema</button>
     <p class="fine"><a href="privacy.html" style="color:var(--m2)">Privacy e salute</a></p>
 
     <div class="demo"><a id="demolink">modalità demo</a>
@@ -351,8 +603,7 @@ input::placeholder{color:var(--m2)}
 </div>
 
 <div class="overlay" id="ov"><div class="win gold" id="ovwin">
-  <div class="tag"><i>!</i>NOTIFICA DEL SISTEMA</div>
-  <div class="title" id="ovtitle">MISSIONE COMPLETATA</div><hr>
+  <div class="title" id="ovtitle">Segno fatto.</div><hr>
   <div id="ovbody" class="lead"></div>
   <div class="huge" id="ovhuge">+250 EXP</div>
   <button class="btn big" id="ovok">Continua</button>
@@ -365,9 +616,8 @@ input::placeholder{color:var(--m2)}
 <!-- TIMER -->
 <div id="tmr">
   <div class="tin">
-    <div class="tag" style="justify-content:center"><i>!</i>NOTIFICA DEL SISTEMA</div>
-    <div class="title" id="tname">PLANK</div>
-    <div class="ring" id="tring"><div><b id="tsec">30</b><small>SECONDI</small></div></div>
+        <div class="title" id="tname">PLANK</div>
+    <div class="ring" id="tring"><div><b id="tsec">30</b><small>secondi</small></div></div>
     <div class="lead" id="tmsg">Preparati…</div>
     <div style="display:flex;gap:10px"><button class="btn" id="tpause" style="flex:1">Pausa</button><button class="btn" id="tstop" style="flex:1">Esci</button></div>
   </div>
@@ -379,30 +629,80 @@ input::placeholder{color:var(--m2)}
   <div id="cflash"></div>
   <div class="chud">
     <div class="cbox"><div class="l" id="cex">SQUAT</div><div class="ccount"><span id="creps">0</span><small> / <span id="ctarget">20</span></small></div></div>
-    <div class="cbox"><div class="l">VOTO</div><div class="cgrade" id="cgrade">–</div></div>
+    <div class="cbox"><div class="l">Voto</div><div class="cgrade" id="cgrade">–</div></div>
   </div>
   <div id="cdepth" class="cbox"><div class="l" id="cdlab">PROFON&shy;DITÀ</div><b id="cdeg">–</b><div class="dbar"><s style="bottom:46%"></s><i id="cdfill"></i></div></div>
   <div id="cbig"></div>
-  <div class="cbtns"><button class="btn" id="cexit">✕ ESCI</button><button class="btn" id="cflip">⟲ FOTOCAMERA</button><button class="btn" id="cvoice">🔊</button></div>
-  <div id="cmsg">IL SISTEMA SI STA ATTIVANDO…</div>
+  <div class="cbtns"><button class="btn" id="cexit">Esci</button><button class="btn" id="cflip">Gira la fotocamera</button><button class="btn" id="cvoice">Voce</button></div>
+  <div id="cmsg">Il Sistema si sta attivando…</div>
 </div>
 
 <script type="module">
 const $ = id => document.getElementById(id);
 
 // ================= GAME DATA =================
-const RANKS = [["E",1,"#9aa3b2"],["D",5,"#6edc8c"],["C",10,"#5aaaff"],["B",20,"#b478ff"],["A",35,"#ff9646"],["S",50,"#ffd75a"]];
+const RANKS = [["E",1,"#9AA59C"],["D",5,"#A8D98A"],["C",10,"#86C8D8"],["B",20,"#C9A7E0"],["A",35,"#F0A26B"],["S",50,"#F3D35B"]];
 const MULT = { E: 1, D: 1.5, C: 2, B: 2.7, A: 3.5, S: 5 };
 const GOALS = {
   // ex[0] è l'esercizio fisso del percorso; ogni giorno se ne aggiungono 3 a rotazione dagli altri
-  brucia:     { name: "BRUCIA", ic: "🔥", desc: "Perdere peso e definirti", ex: [["squat", "Squat", 15], ["jj", "Jumping jack", 30], ["mc", "Mountain climber", 20], ["run", "Corsa sul posto (sec)", 45], ["crunch", "Crunch", 12], ["bridge", "Ponte glutei", 12]] },
-  forza:      { name: "FORZA", ic: "💪", desc: "Mettere massa e diventare più forte", ex: [["push", "Flessioni", 8], ["squat", "Squat", 15], ["lunge", "Affondi", 10], ["plank", "Plank (sec)", 30], ["bridge", "Ponte glutei", 12], ["wallsit", "Sedia al muro (sec)", 30], ["superman", "Superman", 10]] },
-  resistenza: { name: "RESISTENZA", ic: "⚡", desc: "Più fiato, più energia, più costanza", ex: [["squat", "Squat", 15], ["burpee", "Burpees", 6], ["jj", "Jumping jack", 25], ["plank", "Plank (sec)", 30], ["mc", "Mountain climber", 20], ["wallsit", "Sedia al muro (sec)", 30]] },
+  brucia:     { name: "Brucia", ic: "", desc: "Perdere peso e definirti", ex: [["squat", "Squat", 15], ["jj", "Jumping jack", 30], ["mc", "Mountain climber", 20], ["run", "Corsa sul posto (sec)", 45], ["crunch", "Crunch", 12], ["bridge", "Ponte glutei", 12]] },
+  forza:      { name: "Forza", ic: "", desc: "Mettere massa e diventare più forte", ex: [["push", "Flessioni", 8], ["squat", "Squat", 15], ["lunge", "Affondi", 10], ["plank", "Plank (sec)", 30], ["bridge", "Ponte glutei", 12]] },   // superman e sedia al muro tolti finché non ci sono video dimostrativi adatti
+  resistenza: { name: "Resistenza", ic: "", desc: "Più fiato, più energia, più costanza", ex: [["squat", "Squat", 15], ["burpee", "Burpees", 6], ["jj", "Jumping jack", 25], ["plank", "Plank (sec)", 30], ["mc", "Mountain climber", 20]] },
 };
 const AI_EXERCISES = { squat: true, jj: true };   // exercises the camera can verify
 const TIME_EXERCISES = { run: true, plank: true, wallsit: true };  // exercises measured in seconds
 const PENALTY = [["burpee", "Burpees", 10]];   // 10 al rango E, cresce con il rango fino a un massimo di 30
-const QEXP = 250, AI_BONUS = 50;
+const QEXP = 250, AI_BONUS = 50, FASCIO_BONUS = 100;   // ogni 5 segni sulla lavagna: +100 EXP
+
+// ================= LAVAGNA DEI 30 GIORNI =================
+// S.log[data] = "ok" (missione fatta) | "fx" (saltata e poi recuperata) | "x" (saltata) | "rs" (riposo o malattia)
+const addDays = (d, n) => { const x = new Date(d + "T12:00:00"); x.setDate(x.getDate() + n); return x.getFullYear() + "-" + String(x.getMonth() + 1).padStart(2, "0") + "-" + String(x.getDate()).padStart(2, "0"); };
+function rnd(seed) { let h = 2166136261; for (const c of String(seed)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return () => { h ^= h << 13; h ^= h >>> 17; h ^= h << 5; return ((h >>> 0) % 1000) / 1000; }; }
+// una riga "col gesso": leggermente storta, con un punto di mezzo spostato
+function chalk(x1, y1, x2, y2, seed, j = 1.6) { const r = rnd(seed), w = () => (r() - .5) * 2 * j;
+  const mx = (x1 + x2) / 2 + w(), my = (y1 + y2) / 2 + w();
+  return `M${(x1 + w()).toFixed(1)} ${(y1 + w()).toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${(x2 + w()).toFixed(1)} ${(y2 + w()).toFixed(1)}`; }
+function boardStart() { return S.board || (S.plan && S.plan.start) || S.day || today(); }
+function boardDays() { const out = [], s = boardStart(); for (let i = 0; i < 30; i++) out.push(addDays(s, i)); return out; }
+const markCount = () => boardDays().filter(d => S.log && (S.log[d] === "ok" || S.log[d] === "fx")).length;   // segni della lavagna in corso
+let justMarked = null;
+function renderBoard() {
+  S.log = S.log || {};
+  let days = boardDays();
+  if (dayDiff(days[29], today()) > 0) { S.board = today(); store.set(S); days = boardDays(); }   // lavagna piena: se ne apre una nuova
+  const groups = [];
+  for (let g = 0; g < 6; g++) {
+    let p = "";
+    for (let k = 0; k < 5; k++) {
+      const d = days[g * 5 + k], st = S.log[d], isNew = d === justMarked ? " new" : "";
+      if (k < 4) { const x = 8 + k * 13;
+        if (st === "ok" || st === "fx") p += `<path class="g ${st}${isNew}" d="${chalk(x, 6, x + 1, 50, d)}"/>`;
+        else if (st === "x") p += `<path class="g x" d="${chalk(x - 5, 14, x + 5, 42, d)}"/><path class="g x" d="${chalk(x + 5, 14, x - 5, 42, d + "b")}"/>`;
+        else if (st === "rs") p += `<path class="g rs" d="${chalk(x - 3, 30, x + 3, 30, d)}"/>`;
+        else if (d === today()) p += `<path class="g td" d="M${x} 6 L${x} 50"/>`;
+        else if (dayDiff(today(), d) > 0) p += `<path class="g fu" d="M${x} 10 L${x} 46"/>`;
+      } else {   // il quinto segno taglia gli altri quattro
+        if (st === "ok" || st === "fx") p += `<path class="g ${st}${isNew}" d="${chalk(2, 44, 56, 12, d, 2.2)}"/>`;
+        else if (st === "x") p += `<path class="g x" d="${chalk(20, 22, 38, 36, d)}"/><path class="g x" d="${chalk(38, 22, 20, 36, d + "b")}"/>`;
+        else if (st === "rs") p += `<path class="g rs" d="${chalk(22, 56, 36, 56, d)}"/>`;
+        else if (d === today()) p += `<path class="g td" d="M2 44 L56 12"/>`;
+        else if (dayDiff(today(), d) > 0) p += `<path class="g fu" d="M6 40 L52 16"/>`;
+      }
+    }
+    groups.push(`<svg viewBox="0 0 60 58">${p}</svg>`);
+  }
+  $("tally").innerHTML = groups.join("");
+  const idx = Math.min(30, Math.max(1, dayDiff(days[0], today()) + 1)), segni = days.filter(d => S.log[d] === "ok" || S.log[d] === "fx").length;
+  const xs = days.filter(d => S.log[d] === "x").length;
+  $("lvsub").textContent = `Giorno ${idx} di 30: ${segni} ${segni === 1 ? "segno" : "segni"}` + (xs ? `, ${xs} da recuperare.` : ".") + (segni % 5 ? ` Al prossimo fascio da cinque mancano ${5 - segni % 5} segni (+${FASCIO_BONUS} EXP).` : segni ? " Fascio completo." : "");
+  $("lavagna").setAttribute("aria-label", $("lvsub").textContent);
+  justMarked = null;
+}
+// cerchio di gesso attorno alla lettera del rango, come un voto scritto dal professore
+function drawVoto(el, seed) { const r = rnd(seed); let d = "";
+  for (let i = 0; i <= 26; i++) { const a = -2.2 + i / 24 * 6.6, rx = 29 + (r() - .5) * 2.4, ry = 25 + (r() - .5) * 2.4;
+    d += (i ? " L" : "M") + (32 + Math.cos(a) * rx).toFixed(1) + " " + (29 + Math.sin(a) * ry).toFixed(1); }
+  el.setAttribute("d", d); }
 
 let mem = {};
 const store = { get() { try { return JSON.parse(localStorage.getItem("rankup2") || "null"); } catch (e) { return mem.s || null; } },
@@ -417,20 +717,47 @@ const rankOf = l => { let r = RANKS[0]; for (const x of RANKS) if (l >= x[1]) r 
 const startLevel = p => p >= 100 ? 50 : p > 60 ? 35 : p > 40 ? 20 : p > 25 ? 10 : p > 10 ? 5 : 1;
 
 function buildQuest() {
+  if (S.plan) return buildPlanQuest();
   const m = MULT[rankOf(S.lv)[0]], pool = GOALS[S.goal].ex, rest = pool.slice(1);
   const n = Math.floor(Date.parse(today()) / 864e5), pick = [pool[0]];
   for (let k = 0; k < 3; k++) pick.push(rest[(n + k) % rest.length]);   // rotazione giornaliera
   const adj = S.adj || 1;   // regolazione data dal giocatore ("facile" / "dura")
   return pick.map(([id, name, base]) => ({ id, name, target: Math.max(1, Math.round(base * m * adj)), done: 0, ai: 0 }));
 }
+// Missione dal piano personale: esercizio dell'obiettivo + rotazione tra quelli permessi, quantità per rango, "facile/dura" e settimana del piano
+function buildPlanQuest() {
+  const p = S.plan, d = planDay(), m = MULT[rankOf(S.lv)[0]], adj = S.adj || 1, week = Math.min(3, Math.floor(d / 7));
+  const prog = (1 + .08 * week) * (p.lowImpact ? .85 : 1), excl = new Set(p.excl);
+  S.rec = d % 7 === 6;
+  if (S.rec) {   // giorno di recupero: leggero, senza penalità
+    const easy = [["plank", "Plank (sec)", 20], ["bridge", "Ponte glutei", 10]].concat(excl.has("crunch") ? [] : [["crunch", "Crunch", 8]]);
+    return easy.map(([id, name, base]) => ({ id, name, target: Math.max(1, Math.round(base * Math.min(m, 2))), done: 0, ai: 0 }));
+  }
+  const n = { 5: 3, 10: 4, 15: 5 }[p.minutes] || 4;
+  const pathPool = GOALS[OBJ[p.obj].path].ex.map(e => e[0]);
+  const ok = ALLEX.filter(e => !excl.has(e[0]) && e[0] !== p.key), allowed = ok.filter(e => pathPool.includes(e[0])).concat(ok.filter(e => !pathPool.includes(e[0])));   // prima quelli del percorso
+  const keyEx = ALLEX.find(e => e[0] === p.key), pick = [keyEx];
+  for (let k = 0; pick.length < n && k < allowed.length; k++) pick.push(allowed[(d + k) % allowed.length]);
+  return pick.map(([id, name, base]) => ({ id, name, target: Math.max(1, Math.round(base * m * adj * prog)), done: 0, ai: 0 }));
+}
 function newDay() {
   const t = today(); if (S.day === t) return;
-  if (S.day && (!S.qdone || dayDiff(S.day, t) > 1)) { const pm = MULT[rankOf(S.lv)[0]]; S.penalty = PENALTY.map(([id, name, v]) => ({ id, name, target: Math.min(30, Math.round(v * pm)), done: 0, ai: 0 })); S.streak = 0; }
+  if (S.day) { S.log = S.log || {};
+    if (!S.qdone && !S.log[S.day]) S.log[S.day] = S.rec ? "rs" : "x";
+    for (let d = addDays(S.day, 1), k = 0; dayDiff(d, t) > 0 && k < 30; d = addDays(d, 1), k++) if (!S.log[d]) S.log[d] = "x"; }
+  if (S.day && !S.rec && (!S.qdone || dayDiff(S.day, t) > 1)) { const pm = MULT[rankOf(S.lv)[0]], ex = new Set(S.plan ? S.plan.excl : []);
+    const pen = ex.has("burpee") ? (ex.has("lunge") ? [["plank", "Plank (sec)", 30]] : [["squat", "Squat", 20]]) : PENALTY;   // penalità senza salti per chi ha limiti
+    S.penalty = pen.map(([id, name, v]) => ({ id, name, target: Math.min(id === "plank" ? 60 : 30, Math.round(v * pm)), done: 0, ai: 0 })); S.streak = 0; }
   S.day = t; S.qdone = false; S.lastGain = null; S.quest = buildQuest(); store.set(S);
 }
 
 // ================= RENDER =================
-function rowsHtml(rows, kind) {
+const EXICON = { squat: "🦵", push: "💪", lunge: "🚶", plank: "🧱", burpee: "💥", jj: "✴️", mc: "⛰️", run: "🏃", bridge: "🌉", crunch: "🔥", superman: "🦸", wallsit: "🪑" };
+function rowsHtml(rows, kind) {   // v2: ogni esercizio è una tessera; toccandola si apre la guida
+  return rows.map((r, i) => { const done = r.done >= r.target, unit = TIME_EXERCISES[r.id] ? " sec" : "", name = r.name.replace(" (sec)", "");
+    return `<div class="tile tapdemo${done ? " done" : ""}" data-demo="${kind}:${i}" role="button" tabindex="0"><div class="nm">${name}</div><div class="tg">${r.done}<small> / ${r.target}${unit}${r.ai ? ", " + r.ai + " verificate" : ""}</small></div><div class="pg" style="width:${Math.min(100, r.done / r.target * 100)}%"></div></div>`; }).join("");
+}
+function rowsHtmlOld(rows, kind) {
   return rows.map((r, i) => {
     const done = r.done >= r.target, aiOk = AI_EXERCISES[r.id], isTime = TIME_EXERCISES[r.id], d = `data-k="${kind}" data-i="${i}"`;
     const unit = isTime ? " sec" : "", name = r.name.replace(" (sec)", "");
@@ -446,8 +773,8 @@ function rowsHtml(rows, kind) {
   }).join("");
 }
 // ---------- HOME ----------
-let homeOpen = !/[?&]start/.test(location.search), homeIv = 0;   // ?start: arriva dalla pagina film, salta la presentazione
-function showHome(on) {
+let homeOpen = false, homeIv = 0;   // v2: la presentazione è film.html, qui si parte dal risveglio
+function showHome(on) { return;
   const was = !$("home").classList.contains("hide");
   $("home").classList.toggle("hide", !on); document.querySelector(".app").classList.toggle("hide", on);
   if (on && !was) {
@@ -458,12 +785,12 @@ function showHome(on) {
   if (!on) clearInterval(homeIv);
 }
 const leaveHome = () => { homeOpen = false; cancelAnimationFrame(demoRaf); render(); scrollTo(0, 0); setTimeout(() => $("iname").focus(), 350); };
-["hTop", "hStart", "hStart2"].forEach(id => $(id).onclick = leaveHome);
+
 
 function render() {
   if (!S && homeOpen) { showHome(true); return; }
   showHome(false);
-  if (!S) { $("onb").classList.remove("hide"); $("main").classList.add("hide"); $("streak").textContent = "🔥 0"; return; }
+  if (!S) { $("onb").classList.remove("hide"); $("main").classList.add("hide"); $("streak").textContent = ""; return; }
   $("onb").classList.add("hide"); $("main").classList.remove("hide");
   const [rk, , col] = rankOf(S.lv);
   $("rank").textContent = rk; $("rank").style.color = col;
@@ -472,21 +799,32 @@ function render() {
   $("hdate").textContent = new Date(Date.now() + offset * 864e5).toLocaleDateString("it-IT", { weekday: "long", day: "numeric", month: "long" });
   const qd = S.quest.filter(r => r.done >= r.target).length;
   $("qcount").textContent = qd + "/" + S.quest.length; $("qring").style.setProperty("--p", S.quest.length ? qd / S.quest.length : 0);
-  $("pname").textContent = S.name; $("plv").textContent = "Livello " + S.lv + " · Rango " + rk;
+  $("pname").textContent = S.name; $("plv").textContent = "Livello " + S.lv + ", rango " + rk;
   $("xpbar").style.width = Math.min(100, S.xp / needXp(S.lv) * 100) + "%"; $("xptxt").textContent = S.xp + " / " + needXp(S.lv) + " EXP";
-  $("streak").textContent = "🔥 " + S.streak + (S.streak === 1 ? " giorno" : " giorni");
+  $("streak").innerHTML = `<b>${S.streak}</b> ${S.streak === 1 ? "giorno" : "giorni"} di fila`;
   $("ranks").innerHTML = RANKS.map(r => `<div style="color:${r[2]}" class="${r[0] === rk ? "on" : ""}">${r[0]}</div>`).join("");
-  $("goalchip").textContent = GOALS[S.goal].ic + " PERCORSO " + GOALS[S.goal].name;
+  $("goalchip").textContent = "Percorso " + GOALS[S.goal].name.toLowerCase();
   const pen = S.penalty && S.penalty.some(r => r.done < r.target);
   $("penwin").classList.toggle("hide", !pen); if (pen) $("penrows").innerHTML = rowsHtml(S.penalty, "p");
   $("qwin").style.opacity = pen ? .35 : 1; $("qwin").style.pointerEvents = pen ? "none" : "auto";
   $("qrows").innerHTML = rowsHtml(S.quest, "q");
   $("qgo").classList.toggle("hide", !!S.qdone); $("qgo").textContent = S.quest.some(r => r.done > 0) ? "Continua la missione" : "Inizia la missione";
-  $("qwarn").textContent = S.qdone ? "MISSIONE COMPLETATA ✓" : "SE FALLISCI: PENALITÀ";
+  $("qwarn").textContent = S.qdone ? "Fatta. Il segno di oggi è sulla lavagna." : "Se la salti, sulla lavagna compare una X.";
   $("qwarn").style.color = S.qdone ? "var(--ok)" : ""; $("qwarn").style.animation = S.qdone ? "none" : "";
   const st = S.stats, g = S.lastGain || {};
-  $("stats").innerHTML = [["FORZA", "f"], ["AGILITÀ", "a"], ["RESISTENZA", "r"], ["DISCIPLINA", "d"]].map(([n, k]) => `<div class="stat"><small>${n}</small><b>${st[k]}</b>${g[k] ? `<em>+${g[k]}</em>` : ""}</div>`).join("") +
-    `<div class="stat"><small>RIPETIZIONI VERIFICATE</small><b>${S.verified || 0}</b></div><div class="stat"><small>PRECISIONE MEDIA</small><b>${S.accN ? Math.round(S.accSum / S.accN) + "%" : "–"}</b></div>`;
+  $("stats").innerHTML = [["Forza", "f"], ["Agilità", "a"], ["Resistenza", "r"], ["Disciplina", "d"]].map(([n, k]) => `<div class="stat"><small>${n}</small><b>${st[k]}</b>${g[k] ? `<em>+${g[k]}</em>` : ""}</div>`).join("") +
+    `<div class="stat"><small>Ripetizioni verificate</small><b>${S.verified || 0}</b></div><div class="stat"><small>Precisione media</small><b>${S.accN ? Math.round(S.accSum / S.accN) + "%" : "–"}</b></div>`;
+  // piano personale nella home
+  $("plancard").classList.toggle("hide", !S.plan);
+  if (S.plan) { const d = planDay(), day = Math.min(30, d + 1);
+    $("pgoal").textContent = OBJ[S.plan.obj].t; $("pday").textContent = day + "/30"; $("pbar").style.width = (day / 30 * 100) + "%";
+    $("pinfo").textContent = "Settimana " + Math.min(4, Math.floor(d / 7) + 1) + ", " + S.plan.minutes + " minuti al giorno"; $("ptoday").textContent = S.rec ? "Oggi: recupero" : "Oggi: missione";
+    if (d >= 29) $("ptoday").textContent = "Giorno 30: rifai il test!"; }
+  // v2: emblema, prossimo rango, fiamma, radar
+  drawVoto($("vring"), S.name + rk); renderBoard();
+  const nx = RANKS.find(x => x[1] > S.lv); $("nextrk").textContent = nx ? `Rango ${nx[0]} al livello ${nx[1]}` : "Rango massimo";
+  $("streak").classList.toggle("hot", S.streak > 0); $("qgo").textContent = S.quest.some(r => r.done > 0) ? "Continua la missione" : "Inizia la missione";
+  drawRadar(st);
   const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   $("installwin").classList.toggle("hide", !!standalone || !/iphone|ipad|ipod/i.test(navigator.userAgent));
 }
@@ -498,7 +836,9 @@ function overlay(title, body, huge, gold = true) {
 function completeQuest() {
   if (S.qdone) return;
   S.qdone = true; S.streak++;
-  const aiReps = S.quest.reduce((t, r) => t + r.ai, 0), bonus = aiReps > 0 ? AI_BONUS : 0;
+  S.log = S.log || {}; S.log[S.day] = "ok"; justMarked = S.day;
+  const fascio = markCount() % 5 === 0;
+  const aiReps = S.quest.reduce((t, r) => t + r.ai, 0), bonus = (aiReps > 0 ? AI_BONUS : 0) + (fascio ? FASCIO_BONUS : 0);
   S.xp += QEXP + bonus;
   const focus = { brucia: "a", forza: "f", resistenza: "r" }[S.goal];
   const gain = { f: 1, a: 1, r: 1, d: 1 }; gain[focus] = 2;
@@ -506,10 +846,11 @@ function completeQuest() {
   let lvUp = false; const oldRank = rankOf(S.lv)[0];
   while (S.xp >= needXp(S.lv)) { S.xp -= needXp(S.lv); S.lv++; lvUp = true; }
   store.set(S); render();
-  const nr = rankOf(S.lv)[0], extra = bonus ? `<br>Bonus Sistema: +${bonus} EXP per ${aiReps} ripetizioni verificate 👁` : "";
-  if (nr !== oldRank) overlay("NUOVO RANGO", "Il Sistema ti ha promosso.<br>Le missioni diventano più difficili." + extra, "RANGO " + nr);
-  else if (lvUp) overlay("LEVEL UP", `Missione completata. +${QEXP} EXP` + extra, "LIVELLO " + S.lv);
-  else overlay("MISSIONE COMPLETATA", "Statistiche aumentate." + extra, "+" + (QEXP + bonus) + " EXP");
+  const nr = rankOf(S.lv)[0];
+  const extra = (aiReps > 0 ? `<br>+${AI_BONUS} EXP per ${aiReps} ripetizioni verificate dalla fotocamera.` : "") + (fascio ? `<br>Cinque segni: fascio completo, +${FASCIO_BONUS} EXP.` : "");
+  if (nr !== oldRank) overlay("Nuovo voto: " + nr + ".", "Il Sistema ti ha promosso. Da domani le missioni sono più dure." + extra, "Rango " + nr);
+  else if (lvUp) overlay("Segno fatto.", `Missione completata, +${QEXP} EXP.` + extra, "Livello " + S.lv);
+  else overlay("Segno fatto.", "Statistiche aumentate." + extra, "+" + (QEXP + bonus) + " EXP");
   askFeel();
 }
 // Missioni che si adattano: dopo ogni missione il giocatore dice com'è andata e la missione di domani si regola (±10%, tra 70% e 130%)
@@ -522,11 +863,15 @@ function askFeel() {
     box.innerHTML = `<p>${f === "easy" ? "Il Sistema alza il livello: domani missione più intensa." : f === "hard" ? "Il Sistema regola il carico: domani missione più leggera." : "Ricevuto. Il Sistema mantiene il ritmo."}</p>`; };
 }
 function checkDone(kind) {
-  if (kind === "p" && S.penalty.every(x => x.done >= x.target)) { S.penalty = null; store.set(S); render(); overlay("PENALITÀ SCONTATA", "Il Sistema ha registrato il tuo sforzo.<br>Ora completa la missione di oggi.", "OK", false); return true; }
+  if (kind === "p" && S.penalty.every(x => x.done >= x.target)) { S.penalty = null; fixLastX("fx"); store.set(S); render(); overlay("X cancellata.", "Al suo posto c'è un segno azzurro. Ora la missione di oggi.", "Recuperata", false); return true; }
   if (kind === "q" && S.quest.every(x => x.done >= x.target)) { completeQuest(); return true; }
   return false;
 }
 
+// l'ultima X della lavagna diventa "fx" (recuperata) o "rs" (riposo per malattia)
+function fixLastX(to) { const xs = Object.keys(S.log || {}).filter(d => S.log[d] === "x").sort(); if (xs.length) { S.log[xs[xs.length - 1]] = to; justMarked = to === "fx" ? xs[xs.length - 1] : null; } }
+// regola del coach: chi è stato male non deve recuperare, riposa
+$("psick").onclick = () => { if (!S) return; S.penalty = null; fixLastX("rs"); store.set(S); render(); overlay("Riposo segnato.", "Niente recupero: quando si sta male si riposa. Riprendi con la missione di oggi solo se ti senti bene.", "Riposo", false); };
 document.addEventListener("click", e => {
   const b = e.target.closest("button[data-k]"); if (!b) return;
   const kind = b.dataset.k, rows = kind === "p" ? S.penalty : S.quest, r = rows[+b.dataset.i];
@@ -536,28 +881,124 @@ document.addEventListener("click", e => {
   store.set(S); if (!checkDone(kind)) render();
 });
 
-// ================= ONBOARDING =================
-$("goals").innerHTML = Object.entries(GOALS).map(([k, g]) => `<div class="goal" data-g="${k}"><div class="ic">${g.ic}</div><div><b>${g.name}</b><small>${g.desc}</small></div></div>`).join("");
-$("goals").onclick = e => { const g = e.target.closest(".goal"); if (!g) return; pickedGoal = g.dataset.g; document.querySelectorAll(".goal").forEach(x => x.classList.toggle("on", x === g)); };
-try { const t = JSON.parse(localStorage.getItem("rankup-rango") || "null"); if (t && t.reps >= 0) $("ipush").value = t.reps; } catch (_) {}
-$("n1").onclick = () => { $("onb1").classList.add("hide"); $("onb2").classList.remove("hide"); };
-$("n2").onclick = () => { if (!pickedGoal) { $("goals").animate([{ transform: "translateX(-6px)" }, { transform: "translateX(6px)" }, { transform: "none" }], { duration: 250 }); return; } $("onb2").classList.add("hide"); $("onb3").classList.remove("hide"); };
-$("start").onclick = () => {
-  const name = $("iname").value.trim() || "Giocatore", sq = Math.max(0, parseInt($("ipush").value || "0", 10)), p = Math.round(sq * 0.8), lv = startLevel(p);
-  S = { name, goal: pickedGoal, lv, xp: 0, streak: 0, day: null, qdone: false, quest: [], penalty: null, stats: { f: 10 + Math.round(p / 5), a: 8, r: 7, d: 5 }, lastGain: null, verified: 0, accSum: 0, accN: 0 };
-  newDay(); render();
-  if (!S.tut) { startTutorial(sq, lv); return; }
-  overlay("GIOCATORE REGISTRATO", `Percorso: ${GOALS[pickedGoal].ic} ${GOALS[pickedGoal].name}<br>Test: ${sq} squat in 30 secondi. La tua prima missione è pronta.<br>Usa 👁 per far verificare gli squat al Sistema.`, "RANGO " + rankOf(lv)[0], false);
+// ================= RISVEGLIO (onboarding v2) =================
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (_) {} };
+// particelle a tutto schermo
+const PF = $("pfx"), pfc = PF.getContext("2d"); let pparts = [], pRaf = 0;
+function pburst(x, y, color, n = 80) { PF.width = innerWidth; PF.height = innerHeight;
+  for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 3 + Math.random() * 9; pparts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 3, l: 1, c: color, r: 2 + Math.random() * 4 }); }
+  cancelAnimationFrame(pRaf); const step = () => { pfc.clearRect(0, 0, PF.width, PF.height); pparts = pparts.filter(p => p.l > 0);
+    for (const p of pparts) { p.x += p.vx; p.y += p.vy; p.vy += .25; p.l -= .018; pfc.globalAlpha = Math.max(0, p.l); pfc.fillStyle = p.c; pfc.beginPath(); pfc.arc(p.x, p.y, p.r, 0, 7); pfc.fill(); }
+    if (pparts.length) pRaf = requestAnimationFrame(step); else pfc.clearRect(0, 0, PF.width, PF.height); }; step(); }
+// rango di partenza dagli squat in 30 secondi (stesse soglie del test con la fotocamera)
+const RTITLES = { E: "Il divano umano", D: "Il pigro risvegliato", C: "Lo sfidante", B: "Il costante", A: "L'inarrestabile", S: "Fuori classifica" };
+const rankFromSq = sq => sq >= 30 ? ["S", 50] : sq >= 25 ? ["A", 35] : sq >= 20 ? ["B", 20] : sq >= 15 ? ["C", 10] : sq >= 10 ? ["D", 5] : ["E", 1];
+const rcol = L => (RANKS.find(r => r[0] === L) || RANKS[0])[2];
+function awGo(n) {
+  document.querySelectorAll(".aw").forEach(s => s.classList.toggle("on", +s.dataset.s === n));
+  document.querySelectorAll("#awdots i").forEach((d, i) => d.classList.toggle("on", i <= n));
+  scrollTo(0, 0); if (n === 1) setTimeout(() => $("iname").focus(), 350);
+}
+function typeAwake() { return;   // il terminale "connessione al Sistema" è stato tolto
+  const lines = ["> Connessione al dispositivo…", "> Analisi del giocatore in corso…", "> Compatibilità con il Sistema: 97%", "> Potenziale: non ancora misurato"];
+  let li = 0, ci = 0, out = ""; const t = $("term");
+  const tick = () => { if (li >= lines.length) { t.innerHTML = out; $("chosen").style.opacity = 1; buzz(30); return; }
+    const L = lines[li]; out += L[ci++]; if (ci % 3 === 0) tone(1500, .02, "square", .015);
+    if (ci >= L.length) { out += "\n"; li++; ci = 0; setTimeout(tick, 260); } else setTimeout(tick, 24);
+    t.innerHTML = out + '<span class="caret"></span>'; };
+  tick();
+}
+$("aw0").onclick = () => { initAudio(); [880, 1320].forEach((f, i) => tone(f, .12, "triangle", .06, i * .08)); buzz(20); awGo(1); };
+$("iname").oninput = () => { const v = $("iname").value.trim(); $("embL").textContent = v ? v[0].toUpperCase() : "?"; $("n1").disabled = v.length < 2; if (v.length === 2) tone(1320, .05, "sine", .04); };
+$("iname").onkeydown = e => { if (e.key === "Enter" && !$("n1").disabled) $("n1").click(); };
+$("n1").onclick = () => { tone(990, .1, "triangle", .06); buzz(15); awGo(2); };
+// ---------- obiettivo dei 30 giorni ----------
+const OBJ = {
+  push20:  { t: "Fare 20 flessioni di fila", ic: "", path: "forza", key: "push", d: "Petto, braccia e spalle più forti" },
+  light:   { t: "Sentirmi più leggero e definito", ic: "", path: "brucia", key: "mc", d: "Movimento, fiato e tonicità" },
+  stairs:  { t: "Fare le scale senza fiatone", ic: "", path: "resistenza", key: "jj", d: "Più fiato e più energia" },
+  squat50: { t: "Fare 50 squat senza fermarmi", ic: "", path: "forza", key: "squat", d: "Gambe e glutei più forti" },
 };
+let pickedObj = null, pickedMin = 10, pickedLimits = [];
+$("goals").innerHTML = Object.entries(OBJ).map(([k, o]) => `<div class="pcard" data-g="${k}"><div class="ic">${o.ic}</div><div><b style="font-size:16px">${o.t}</b><small style="margin:4px 0 0">${o.d}</small></div></div>`).join("");
+$("goals").onclick = e => { const g = e.target.closest(".pcard"); if (!g) return; pickedObj = g.dataset.g; pickedGoal = OBJ[pickedObj].path;
+  document.querySelectorAll(".pcard").forEach(x => x.classList.toggle("on", x === g)); tone(1175, .1, "triangle", .07); buzz(25);
+  setTimeout(() => awGo(3), 700); };
+// ---------- corpo (facoltativo) e maggiore età ----------
+const adultOk = () => { $("n3").disabled = !$("adult").checked; };
+$("ih").oninput = () => { $("hv").textContent = $("ih").value + " cm"; };
+$("iw").oninput = () => { $("wv").textContent = $("iw").value + " kg"; };
+$("nobody").onchange = () => { const off = $("nobody").checked; ["ih", "iw"].forEach(i => $(i).disabled = off); ["hv", "wv"].forEach(i => $(i).style.opacity = off ? .3 : 1); };
+$("adult").onchange = adultOk;
+$("n3").onclick = () => { tone(990, .1, "triangle", .06); buzz(15); awGo(4); };
+// ---------- tempo e fastidi ----------
+$("mins").onclick = e => { const b = e.target.closest("button"); if (!b) return; pickedMin = +b.dataset.m; $("mins").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); tone(1100, .05, "sine", .04); buzz(10); };
+$("limits").onclick = e => { const b = e.target.closest("button"); if (!b) return; const l = b.dataset.l, all = [...$("limits").querySelectorAll("button")];
+  if (l === "none") { all.forEach(x => x.classList.toggle("on", x === b)); } else { b.classList.toggle("on"); all.find(x => x.dataset.l === "none").classList.toggle("on", !all.some(x => x.dataset.l !== "none" && x.classList.contains("on"))); }
+  pickedLimits = all.filter(x => x.classList.contains("on") && x.dataset.l !== "none").map(x => x.dataset.l); tone(1100, .05, "sine", .04); buzz(10); };
+$("n4").onclick = () => { tone(990, .1, "triangle", .06); buzz(15); awGo(5); };
+// ---------- generatore del piano personale ----------
+// Regole del coach: niente salti con fastidi alle ginocchia o peso elevato (IMC >= 30); niente burpees e crunch con fastidi alla schiena;
+// l'esercizio dell'obiettivo ogni giorno; 3/4/5 esercizi per 5/10/15 minuti; +8% a settimana; 1 giorno di recupero ogni 7, senza penalità.
+function makePlan() {
+  const noBody = $("nobody").checked, h = noBody ? null : +$("ih").value, w = noBody ? null : +$("iw").value;
+  const bmi = h && w ? w / ((h / 100) ** 2) : null, excl = new Set();
+  if (pickedLimits.includes("knees") || (bmi && bmi >= 30)) ["jj", "burpee", "run"].forEach(x => excl.add(x));
+  if (pickedLimits.includes("knees")) excl.add("lunge");
+  if (pickedLimits.includes("back")) ["burpee", "crunch"].forEach(x => excl.add(x));
+  const o = OBJ[pickedObj || "squat50"]; let key = o.key; if (excl.has(key)) key = excl.has("lunge") ? "bridge" : "squat";
+  return { obj: pickedObj || "squat50", key, minutes: pickedMin, limits: pickedLimits, excl: [...excl], lowImpact: excl.has("jj"), h, w, start: today() };
+}
+function planDay() { return S.plan ? Math.max(0, dayDiff(S.plan.start, today())) : 0; }
+const ALLEX = [["squat", "Squat", 15], ["push", "Flessioni", 8], ["lunge", "Affondi", 10], ["plank", "Plank (sec)", 30], ["burpee", "Burpees", 6], ["jj", "Jumping jack", 25], ["mc", "Mountain climber", 20], ["run", "Corsa sul posto (sec)", 45], ["bridge", "Ponte glutei", 12], ["crunch", "Crunch", 12]];
+function planText(p) {
+  const n = { 5: 3, 10: 4, 15: 5 }[p.minutes] || 4, o = OBJ[p.obj];
+  return `<b>Obiettivo:</b> ${o.t}<br><b>Ogni giorno:</b> ${n} esercizi, circa ${p.minutes} minuti, con ${ALLEX.find(e => e[0] === p.key)[1].toLowerCase()} sempre presente<br>` +
+    `<b>Settimana:</b> 6 giorni di missione + 1 di recupero<br><b>Progressione:</b> +8% a settimana per 4 settimane` + (p.lowImpact ? `<br><b>Basso impatto:</b> niente salti, per proteggere le articolazioni` : "") + (p.limits.includes("back") ? `<br><b>Schiena:</b> niente burpees e crunch` : "");
+}
+function setSq(v) { v = Math.max(0, Math.min(40, v | 0)); $("ipush").value = v; $("sqn").textContent = v + (v >= 40 ? "+" : "");
+  const [L, lv] = rankFromSq(v), c = rcol(L); $("rpL").textContent = L; $("rpL").style.color = c; $("rpT").textContent = RTITLES[L]; $("rpS").textContent = `Rango di partenza, livello ${lv}`;
+  $("rprev").style.borderColor = c; $("rprev").style.boxShadow = `0 0 24px ${c}33`; }
+$("ipush").oninput = () => { setSq(+$("ipush").value); tone(600 + (+$("ipush").value) * 20, .03, "sine", .03); };
+$("sqm").onclick = () => { setSq(+$("ipush").value - 1); buzz(8); }; $("sqp").onclick = () => { setSq(+$("ipush").value + 1); buzz(8); };
+try { const t = JSON.parse(localStorage.getItem("rankup-rango") || "null"); setSq(t && t.reps >= 0 ? t.reps : 10); } catch (_) { setSq(10); }
+$("start").onclick = () => {
+  initAudio(); const name = $("iname").value.trim() || "Giocatore", sq = +$("ipush").value, [L, lv] = rankFromSq(sq), p = Math.round(sq * .8);
+  S = { name, goal: pickedGoal || "forza", lv, xp: 0, streak: 0, day: null, qdone: false, quest: [], penalty: null, stats: { f: 10 + Math.round(p / 5), a: 8, r: 7, d: 5 }, lastGain: null, verified: 0, accSum: 0, accN: 0, tut: true, plan: makePlan() };
+  newDay(); store.set(S); awGo(6); $("rvPlan").style.opacity = 0; $("rvPlan").innerHTML = planText(S.plan);
+  // rivelazione: le lettere girano e si fermano sul rango
+  const ORDER = ["E", "D", "C", "B", "A", "S"]; let k = 0, delay = 60; $("rvGo").style.opacity = 0; $("rvT").textContent = "Il Sistema sta valutando…"; $("rvS").textContent = "";
+  const spin = () => { const X = ORDER[k++ % 6]; $("rvL").textContent = X; $("rvL").style.color = rcol(X); tone(500 + (k % 6) * 90, .04, "square", .03);
+    if (delay < 260) { delay *= 1.13; setTimeout(spin, delay); return; }
+    $("rvL").textContent = L; $("rvL").style.color = rcol(L);
+    $("rvT").textContent = `Rango ${L}: ${RTITLES[L]}`; $("rvS").textContent = `Livello ${lv}. Il Sistema ha creato il tuo piano personale:`; $("rvPlan").style.opacity = 1;
+    const r = $("rvL").getBoundingClientRect(); pburst(r.left + r.width / 2, r.top + r.height / 2, rcol(L), 120); pburst(r.left + r.width / 2, r.top + r.height / 2, "#ECE8DC", 30);
+    [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, .25, "triangle", .08, i * .09)); buzz([60, 40, 140]); $("rvGo").style.opacity = 1; };
+  setTimeout(spin, 400);
+};
+$("rvGo").onclick = () => { render(); scrollTo(0, 0); setTimeout(() => guideOpen("q"), 350); };
+if (!S) { awGo(0); setTimeout(typeAwake, 300); }
+// grafico a radar delle statistiche
+function drawRadar(st) {
+  const c = $("radar"); if (!c || !c.clientWidth) return; const d = Math.min(2, devicePixelRatio || 1), s = c.clientWidth; c.width = c.height = s * d; const g = c.getContext("2d"); g.scale(d, d);
+  const keys = [["Forza", "f"], ["Agilità", "a"], ["Resistenza", "r"], ["Disciplina", "d"]], max = Math.max(30, ...keys.map(k => st[k[1]])), cx = s / 2, cy = s / 2, R = s * .28;
+  const pt = (i, v) => { const a = -Math.PI / 2 + i * Math.PI / 2; return [cx + Math.cos(a) * R * v, cy + Math.sin(a) * R * v]; };
+  g.strokeStyle = "rgba(236,232,220,.12)"; g.lineWidth = 1;
+  for (const lv of [.25, .5, .75, 1]) { g.beginPath(); keys.forEach((_, i) => { const [x, y] = pt(i, lv); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath(); g.stroke(); }
+  g.beginPath(); keys.forEach((k, i) => { const [x, y] = pt(i, st[k[1]] / max); i ? g.lineTo(x, y) : g.moveTo(x, y); }); g.closePath();
+  g.fillStyle = "rgba(243,211,91,.16)"; g.fill(); g.strokeStyle = "#F3D35B"; g.lineWidth = 2; g.stroke();
+  g.fillStyle = "#9AA59C"; g.font = "600 11px Archivo, sans-serif"; g.textAlign = "center";
+  keys.forEach((k, i) => { const [x, y] = pt(i, 1.22); g.fillText(k[0] + " " + st[k[1]], x, y + 4); });
+}
 $("ovok").onclick = () => $("ov").classList.remove("on");
 
 // ================= DEMO =================
 $("demolink").onclick = () => $("demobox").classList.toggle("on");
 if (!/[?&#]demo/.test(location.href)) document.querySelector(".demo").classList.add("hide");
 $("dDone").onclick = () => { if (!S) return; S.penalty = null; S.quest.forEach(r => r.done = r.target); completeQuest(); };
-$("dSkip").onclick = () => { if (!S) return; scrollTo(0, 0); S.qdone = false; offset++; newDay(); render(); overlay("MISSIONE FALLITA", "Hai ignorato la missione giornaliera.<br>Il Sistema non perdona.", "PENALITÀ", false); };
+$("dSkip").onclick = () => { if (!S) return; scrollTo(0, 0); S.qdone = false; offset++; newDay(); render(); overlay("Una X sulla lavagna.", "Ieri la missione è saltata. Il recupero la cancella.", "X", false); };
 $("dNext").onclick = () => { if (!S) return; if (!S.qdone) { S.quest.forEach(r => r.done = r.target); S.qdone = true; S.streak++; } offset++; newDay(); render(); };
-$("dReset").onclick = () => { store.clear(); S = null; offset = 0; pickedGoal = null; ["onb2", "onb3"].forEach(i => $(i).classList.add("hide")); $("onb1").classList.remove("hide"); render(); };
+$("dReset").onclick = () => { store.clear(); S = null; offset = 0; pickedGoal = null; render(); awGo(0); typeAwake(); };
 
 function tick() {
   const n = new Date(Date.now() + offset * 864e5), m = new Date(n); m.setHours(24, 0, 0, 0);
@@ -572,7 +1013,7 @@ if ("serviceWorker" in navigator && location.protocol === "https:") navigator.se
 let tRow = null, tKind = null, tLeft = 0, tTotal = 0, tInt = null, tPaused = false, tPhase = "cd", tCd = 3;
 function openTimer(row, kind) {
   initAudio(); tRow = row; tKind = kind; tTotal = row.target - row.done; tLeft = tTotal; tPaused = false; tPhase = "cd"; tCd = 3;
-  $("tname").textContent = row.name.replace(" (sec)", "").toUpperCase(); $("tsec").textContent = tCd; $("tring").style.setProperty("--p", "0%");
+  $("tname").textContent = row.name.replace(" (sec)", ""); $("tsec").textContent = tCd; $("tring").style.setProperty("--p", "0%");
   $("tmsg").textContent = "Preparati…"; $("tpause").textContent = "Pausa"; $("tmr").classList.add("on");
   speak("Preparati. " + numIt(3)); sfx.tick();
   clearInterval(tInt); tInt = setInterval(tTick, 1000);
@@ -627,7 +1068,8 @@ function drawFx() { fctx.clearRect(0, 0, fx.width, fx.height); parts = parts.fil
 function big(text, color = "#fff") { const b = $("cbig"); b.textContent = text; b.style.color = color; b.classList.remove("on"); void b.offsetWidth; b.classList.add("on"); }
 function flash() { const f = $("cflash"); f.classList.remove("on"); void f.offsetWidth; f.classList.add("on"); }
 let lastMsgT = 0;
-function say(text, cls = "") { const m = $("cmsg"); m.textContent = text; m.className = cls; lastMsgT = performance.now(); }
+const calm = s => s === s.toUpperCase() ? (s.charAt(0) + s.slice(1).toLowerCase()).replace(/\bsistema\b/g, "Sistema") : s;
+function say(text, cls = "") { const m = $("cmsg"); m.textContent = calm(text); m.className = cls; lastMsgT = performance.now(); }
 
 async function initModel() {
   const { PoseLandmarker, FilesetResolver } = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${VER}/vision_bundle.mjs`);
@@ -654,7 +1096,7 @@ async function openCamera(row, kind) {
   $("cdlab").innerHTML = camEx === "jj" ? "APER&shy;TURA" : "PROFON&shy;DITÀ";
   initAudio(); speak("Sistema attivato.");
   cam.classList.add("on"); say("IL SISTEMA SI STA ATTIVANDO…");
-  $("cex").textContent = row.name.toUpperCase(); $("ctarget").textContent = target;
+  $("cex").textContent = row.name; $("ctarget").textContent = target;
   try { await openCam(); } catch (e) { say("FOTOCAMERA NON DISPONIBILE: CONSENTI L'ACCESSO E RIPROVA", "bad"); return; }
   try { if (!landmarker) { say("CARICAMENTO DEL SISTEMA…"); await initModel(); } }
   catch (e) { say("SISTEMA NON DISPONIBILE: CONTROLLA LA CONNESSIONE E RIPROVA", "bad"); return; }
@@ -776,7 +1218,7 @@ function finishCam() {
   const acc = Math.round(reps / attempts * 100);
   sfx.win(); burst("#ffe27a", 120); flash(); speak(`Esercizio completato. Precisione ${acc} per cento.`);
   saveCam(); const kind = camKind; reps = 0;
-  setTimeout(() => { closeCam(); render(); if (GD.on) { guideAfter(acc); return; } if (!checkDone(kind)) overlay("ESERCIZIO VERIFICATO", `Il Sistema ha verificato le tue ripetizioni.<br>Precisione: ${acc}% · Perfette: ${perfect}`, "👁 ✓"); }, 1600);
+  setTimeout(() => { closeCam(); render(); if (GD.on) { guideAfter(acc); return; } if (!checkDone(kind)) overlay("ESERCIZIO VERIFICATO", `Il Sistema ha verificato le tue ripetizioni.<br>Precisione ${acc}%, perfette ${perfect}`, "👁 ✓"); }, 1600);
 }
 $("cexit").onclick = () => { saveCam(); const kind = camKind, done = reps; reps = 0; closeCam(); render(); if (GD.on) { guideAfter(null, true); return; } if (done) checkDone(kind); };
 $("cflip").onclick = async () => { facing = facing === "user" ? "environment" : "user"; try { await openCam(); smooth = null; } catch (e) { say("FOTOCAMERA NON DISPONIBILE", "bad"); } };
@@ -941,8 +1383,26 @@ function playRig(canvas, id) {
   const frame = now => { drawRig(c, size, id, reduce ? EXA[id].keys[0].ms + 1 : now - t0, dpr); if (!reduce) demoRaf = requestAnimationFrame(frame); };
   demoRaf = requestAnimationFrame(frame);
 }
+// Dimostrazioni con persone reali (video Pexels, licenza gratuita), controllate dal coach. Velocità ridotta dove il movimento è rapido.
+const EXVIDEO = { squat: 1, push: .9, lunge: 1, plank: 1, burpee: .7, jj: .75, mc: .55, run: .8, bridge: .9, crunch: .9 };
+// Inquadratura di ogni video: punto in cui sta la persona (x, y in %) e ingrandimento, così il protagonista resta al centro
+// quarto valore "c": video verticale mostrato intero (contain), così si vede tutta la persona dalla testa ai piedi
+const EXFRAME = { burpee: [84, 64, 1.9], squat: [42, 35, 1.05], push: [50, 50, 1, "c"], plank: [50, 50, 1, "c"], bridge: [50, 50, 1, "c"], crunch: [50, 50, 1], lunge: [50, 50, 1, "c"], run: [50, 50, 1, "c"] };
+function playVideoDemo(canvas, id) {
+  const old = canvas.parentNode.querySelector(".gvwrap"); if (old) old.remove();
+  const [fx, fy, z, fit] = EXFRAME[id] || [50, 50, 1];
+  const wrap = document.createElement("div"); wrap.className = "gdemo gvwrap";
+  wrap.style.cssText = "position:relative;overflow:hidden;border:1px solid rgba(111,243,255,.35);box-shadow:0 0 30px rgba(111,243,255,.12)";
+  const v = document.createElement("video"); v.src = "esercizi/" + id + ".mp4"; v.muted = true; v.loop = true; v.autoplay = true; v.playsInline = true;
+  v.setAttribute("playsinline", ""); v.setAttribute("aria-label", "Video dimostrativo dell'esercizio");
+  v.style.cssText = `position:absolute;inset:0;width:100%;height:100%;object-fit:${fit === "c" ? "contain" : "cover"};background:#0b0f16;object-position:${fx}% ${fy}%;transform:scale(${z});transform-origin:${fx}% ${fy}%;filter:saturate(.85) contrast(1.05) brightness(.92)`;
+  v.addEventListener("loadedmetadata", () => { v.playbackRate = EXVIDEO[id]; v.play().catch(() => {}); });
+  wrap.appendChild(v); canvas.style.display = "none"; canvas.after(wrap);
+  const cap = canvas.parentNode.querySelector(".gdemo-cap"); if (cap) cap.textContent = EXVIDEO[id] < 1 ? "Come si fa, al rallentatore" : "Come si fa";
+}
 function playDemo(canvas, id) {
   cancelAnimationFrame(demoRaf);
+  if (EXVIDEO[id] && canvas.classList.contains("gdemo")) return playVideoDemo(canvas, id);
   if (id === "squat") return playSquatSide(canvas);
   if (EXA[id]) return playRig(canvas, id);
   const kf = POSES[id] || POSES.squat; const c = canvas.getContext("2d");
@@ -987,9 +1447,9 @@ function guideRender() {
   const rows = rowsOf(GD.kind), r = rows[GD.idx]; if (!r) return guideClose();
   const info = EXINFO[r.id] || { cues: [], view: "fronte" }, ai = AI_EXERCISES[r.id], time = TIME_EXERCISES[r.id];
   const left = r.target - r.done, name = r.name.replace(" (sec)", "");
-  const head = `<div class="gtop"><span>${GD.kind === "p" ? "PENALITÀ" : "MISSIONE"} · ESERCIZIO ${GD.idx + 1} DI ${rows.length}</span><button type="button" id="gx">✕ ESCI</button></div>${dots(rows, GD.idx)}`;
+  const head = `<div class="gtop"><span>${GD.kind === "p" ? "Recupero" : "Missione"}, esercizio ${GD.idx + 1} di ${rows.length}</span><button type="button" id="gx">Esci</button></div>${dots(rows, GD.idx)}`;
   if (GD.manual) {
-    gin().innerHTML = head + `<div class="gname">${name.toUpperCase()}</div><div class="gman"><div class="num"><span id="gmn">${r.done}</span><small> / ${r.target}</small></div>
+    gin().innerHTML = head + `<div class="gname">${name}</div><div class="gman"><div class="num"><span id="gmn">${r.done}</span><small> / ${r.target}</small></div>
       <button class="tap" type="button" id="gtap">+1</button><div style="display:flex;gap:10px"><button class="btn" style="flex:1;padding:14px" id="gplus5">+5</button><button class="btn" style="flex:1;padding:14px" id="gall">Fatto tutto</button></div>
       <p class="lead">Tocca il pulsante grande a ogni ripetizione.</p></div>`;
     const upd = () => { $("gmn").textContent = r.done; store.set(S); if (r.done >= r.target) { tone && tone(1320, .2, "sine", .1); setTimeout(() => guideAfter(), 350); } };
@@ -999,8 +1459,8 @@ function guideRender() {
     $("gx").onclick = guideClose; return;
   }
   const how = ai ? `<span>👁 Conta il Sistema con la fotocamera</span>` : time ? `<span>⏱ Il timer conta per te</span>` : `<span class="man">✋ Conti tu, toccando lo schermo</span>`;
-  gin().innerHTML = head + `<div class="gname">${name.toUpperCase()}</div><div class="gtarget">${left} ${unit(r)}${r.done ? ` (fatte ${r.done})` : ""}</div>
-    <canvas class="gdemo" id="gdemo" aria-label="Dimostrazione animata: ${name}"></canvas><div class="gdemo-cap">COME SI FA · VISTA DI ${info.view.toUpperCase()}</div>
+  gin().innerHTML = head + `<div class="gname">${name}</div><div class="gtarget">${left} ${unit(r)}${r.done ? ` (fatte ${r.done})` : ""}</div>
+    <canvas class="gdemo" id="gdemo" aria-label="Dimostrazione animata: ${name}"></canvas><div class="gdemo-cap">Come si fa, vista di ${info.view}</div>
     <ul class="gcues">${info.cues.map(c => `<li>${c}</li>`).join("")}</ul>
     <div class="gmode">${how}</div>
     <button class="btn big accent" type="button" id="ggo">${ai ? "Via, conta il Sistema" : time ? "Avvia il timer" : "Inizia"}</button>
@@ -1038,10 +1498,10 @@ function startTutorial(sq, lv) {
 function tutRender() {
   // Tutorial corto: 1) come funziona + squat corretto, 2) pronto (prova con la fotocamera facoltativa)
   const st = TUT.step, steps = 2;
-  const head = `<div class="gtop"><span>Tutorial · ${st + 1} di ${steps}</span><button type="button" id="gx">salta</button></div><div class="gdots">${Array.from({ length: steps }, (_, i) => `<i class="${i < st ? "ok" : i === st ? "on" : ""}"></i>`).join("")}</div>`;
+  const head = `<div class="gtop"><span>Guida, ${st + 1} di ${steps}</span><button type="button" id="gx">salta</button></div><div class="gdots">${Array.from({ length: steps }, (_, i) => `<i class="${i < st ? "ok" : i === st ? "on" : ""}"></i>`).join("")}</div>`;
   let body = "";
   if (st === 0) body = `<div class="gname" style="text-transform:none">Benvenuto, ${esc(S.name)}</div><div class="gtarget" style="text-transform:none">Rango di partenza: ${rankOf(TUT.lv)[0]} · ogni giorno 4 esercizi</div>
-    <canvas class="gdemo" id="gdemo" aria-label="Dimostrazione animata dello squat corretto, vista di lato"></canvas><div class="gdemo-cap">LO SQUAT CORRETTO · VISTA DI LATO</div>
+    <canvas class="gdemo" id="gdemo" aria-label="Dimostrazione animata dello squat corretto, vista di lato"></canvas><div class="gdemo-cap">Lo squat corretto, visto di lato</div>
     <ul class="gcues">${EXINFO.squat.cues.map(c => `<li>${c}</li>`).join("")}</ul>
     <p class="lead" style="margin-top:14px">Completi la missione: <b>guadagni EXP</b>. La salti: domani arriva la <b>penalità</b>.</p>
     <button class="btn big" id="tn">Ho capito</button>`;

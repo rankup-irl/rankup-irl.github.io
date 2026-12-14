@@ -165,9 +165,9 @@
   // così l'indirizzo Gmail non resta visibile nel codice della pagina.
   const WAITLIST_ENDPOINT = 'https://formsubmit.co/ajax/rankupdaily.irl@gmail.com';
   const RANKS = [
-    { min: 30, l: 'S', t: 'Leggenda del Sistema' },
+    { min: 30, l: 'S', t: 'Fuori classifica' },
     { min: 25, l: 'A', t: "L'inarrestabile" },
-    { min: 20, l: 'B', t: 'Il cacciatore di EXP' },
+    { min: 20, l: 'B', t: 'Il costante' },
     { min: 15, l: 'C', t: 'Lo sfidante' },
     { min: 10, l: 'D', t: 'Il pigro risvegliato' },
     { min: 0, l: 'E', t: 'Il divano umano' },
@@ -297,15 +297,22 @@
       // Robot: fingiamo che sia andato tutto bene, ma non inviamo nulla.
       if (honey.value || Date.now() - pageOpenedAt < 3000) { msg.className = 'msg wl-msg ok'; msg.textContent = okText; emailEl.value = ''; return; }
       btn.disabled = true; msg.className = 'msg wl-msg'; msg.textContent = 'Invio al Sistema…';
+      // FormSubmit a volte impiega più di un minuto: avvisiamo la persona e aspettiamo al massimo 90 secondi.
+      const ctrl = new AbortController();
+      const slowTimer = setTimeout(() => { msg.textContent = 'Il Sistema sta registrando la tua email: ci vuole un po\', non chiudere la pagina…'; }, 8000);
+      const stopTimer = setTimeout(() => ctrl.abort(), 90000);
       try {
         const fromTest = form.dataset.src === 'test';
         const r = rankFor(reps);
         const payload = { email, origine: fromTest ? 'dopo il test' : 'senza test', rango: fromTest ? r.l : '', squat: fromTest ? reps : '', sfida: challenge || '', _subject: fromTest ? `RANKUP lista d'attesa: rango ${r.l}` : "RANKUP lista d'attesa: senza test", _template: 'table', _captcha: 'false', _honey: '' };
-        const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
-        if (!res.ok) throw new Error();
+        const res = await fetch(WAITLIST_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
+        // FormSubmit risponde "200" anche quando NON salva (es. modulo da attivare): conta solo success = true.
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'risposta non valida');
         markJoined(email);
         msg.className = 'msg wl-msg ok'; msg.textContent = okText; emailEl.value = '';
       } catch (_) { msg.className = 'msg wl-msg err'; msg.textContent = 'Invio non riuscito. Riprova tra poco.'; btn.disabled = false; }
+      finally { clearTimeout(slowTimer); clearTimeout(stopTimer); }
     });
   });
 
